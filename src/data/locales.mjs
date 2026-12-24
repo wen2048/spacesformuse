@@ -192,7 +192,7 @@ export const LOCALES = {
       resourceCol: 'Resources',
       langCol: 'Language',
       disclaimer: 'Unofficial community site. Not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc. “Muse” and “Muse Spaces” are trademarks of their respective owner.',
-      privacy: 'Bookmarks are saved only in your browser (localStorage). Zero ad trackers.',
+      privacy: 'Bookmarks are saved only in your browser (localStorage). Uses Google Tag / Analytics for traffic insights.',
     },
     client: {
       copied: 'Copied to clipboard!',
@@ -390,7 +390,7 @@ export const LOCALES = {
       resourceCol: '網站資源',
       langCol: '語言切換',
       disclaimer: '本站為非官方社群網站，與 Meta Platforms, Inc. 無關聯、未獲其背書或贊助。「Muse」與「Muse Spaces」商標屬於其各自擁有者。',
-      privacy: '收藏功能僅使用瀏覽器本機儲存（localStorage），不追蹤個人資料。',
+      privacy: '收藏功能僅使用瀏覽器本機儲存（localStorage）；網站使用 Google 代碼（Analytics）統計造訪流量。',
     },
     client: {
       copied: '已複製到剪貼簿！',
@@ -588,7 +588,7 @@ export const LOCALES = {
       resourceCol: '网站资源',
       langCol: '语言切换',
       disclaimer: '本站为非官方社区网站，与 Meta Platforms, Inc. 无关联、未获其背书或赞助。“Muse”与“Muse Spaces”商标归其各自所有者所有。',
-      privacy: '收藏功能仅使用浏览器本地存储（localStorage），不追踪个人数据。',
+      privacy: '收藏功能仅使用浏览器本地存储（localStorage）；站点使用 Google 代码（Analytics）统计访问流量。',
     },
     client: {
       copied: '已复制到剪贴板！',
@@ -786,7 +786,7 @@ export const LOCALES = {
       resourceCol: 'リソース',
       langCol: '言語',
       disclaimer: '当サイトは非公式のコミュニティサイトです。Meta Platforms, Inc. との提携・承認・後援はありません。',
-      privacy: 'お気に入りはブラウザの localStorage のみに保存されます。広告トラッカーはありません。',
+      privacy: 'お気に入りはブラウザの localStorage のみに保存されます。アクセス解析に Google タグ（Analytics）を利用しています。',
     },
     client: {
       copied: 'コピーしました！',

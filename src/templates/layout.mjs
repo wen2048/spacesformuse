@@ -58,6 +58,12 @@ export function renderLayout({
   return `<!doctype html>
 <html lang="${esc(t.htmlLang)}">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MF6S6LXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
