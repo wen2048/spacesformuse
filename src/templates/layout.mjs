@@ -26,7 +26,7 @@ export function renderLayout({
   subpath = '/',
   title,
   description,
-  ogImage = '/assets/spaces/muse-talk.webp',
+  ogImage = '/assets/og-cover.png',
   ogType = 'website',
   activeNav = 'home',
   jsonLd = [],
@@ -74,6 +74,7 @@ export function renderLayout({
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:image" content="${esc(fullOgImage)}">
+  ${ogImage === '/assets/og-cover.png' ? '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' : ''}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -179,6 +180,9 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/prompts/'))}">${esc(t.nav.prompts)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/skills/'))}">${esc(t.nav.skills)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/korean-learning-spaces/'))}">${esc(t.collectionsNav?.korean || 'Korean Study')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/ai-companion-voice-spaces/'))}">${esc(t.collectionsNav?.companions || 'Voice Companions')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/virtual-pet-habit-spaces/'))}">${esc(t.collectionsNav?.pets || 'Virtual Pets')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/submit/'))}">${esc(t.nav.submit)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/about/'))}">${esc(t.nav.about)}</a></li>
             <li><a href="/sitemap.xml">Sitemap</a> · <a href="/rss.xml">RSS</a></li>

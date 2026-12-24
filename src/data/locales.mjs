@@ -80,6 +80,11 @@ export const LOCALES = {
     },
     hubsHeading: 'Community Hubs & Mega-Threads',
     hubsSub: 'Explore open-source collections and viral creator threads',
+    collectionsHeading: 'Curated Guides & Comparisons',
+    collectionsNav: { korean: 'Korean Learning Spaces', companions: 'AI Voice Companions', pets: 'Virtual Pet Habits' },
+    badgeHeading: 'Featured on Spaces for Muse badge',
+    badgeDesc: 'Creator or repo maintainer? Add this badge to your README or blog to link back to this Space page.',
+    copyBadge: 'Copy Markdown badge',
     card: {
       save: 'Save',
       saved: 'Saved',
@@ -160,7 +165,7 @@ export const LOCALES = {
       sendApi: 'Submit via API',
       openGithub: 'Open pre-filled GitHub Issue',
       copyJson: 'Copy JSON entry',
-      apiHint: 'Note: Static deployments work immediately with GitHub Issue or Copy JSON. To accept direct form POSTs, bind KV or set WEBHOOK_URL in Cloudflare Pages.',
+      apiHint: 'Submissions are saved directly to our Cloudflare D1 database (or use GitHub Issue / Copy JSON anytime).',
     },
     favorites: {
       seoTitle: 'Saved Spaces — Spaces for Muse',
@@ -271,6 +276,11 @@ export const LOCALES = {
     },
     hubsHeading: '社群資源中心與熱門交流樓',
     hubsSub: '前往開源範本庫與 Threads 高互動討論串',
+    collectionsHeading: '主題精選與玩法對比',
+    collectionsNav: { korean: '韓語學習空間合集', companions: 'AI 語音陪伴合集', pets: '虛擬寵物養成合集' },
+    badgeHeading: '創作者收錄徽章',
+    badgeDesc: '你是原作者或開源維護者嗎？可以把這個小徽章貼進 README 或部落格，連回本站展示頁。',
+    copyBadge: '複製 Markdown 徽章',
     card: {
       save: '收藏',
       saved: '已收藏',
@@ -351,7 +361,7 @@ export const LOCALES = {
       sendApi: '透過 API 送出',
       openGithub: '開啟預填好的 GitHub Issue',
       copyJson: '複製 JSON 資料',
-      apiHint: '提醒：純靜態部署可直接使用 GitHub Issue 或複製 JSON 投稿；若要在 Cloudflare 接收表單，請綁定 KV 或設定 WEBHOOK_URL。',
+      apiHint: '表單投稿已直連 Cloudflare D1 資料庫保存，也可隨時改用 GitHub Issue 或複製 JSON 投稿。',
     },
     favorites: {
       seoTitle: '我的收藏 — Spaces for Muse',
@@ -462,6 +472,11 @@ export const LOCALES = {
     },
     hubsHeading: '社区资源中心与热门交流楼',
     hubsSub: '直达开源模板库与 Threads 高互动讨论串',
+    collectionsHeading: '专题精选与玩法对比',
+    collectionsNav: { korean: '韩语学习空间合集', companions: 'AI 语音陪伴合集', pets: '虚拟宠物养成合集' },
+    badgeHeading: '创作者收录徽章',
+    badgeDesc: '你是原作者或开源维护者吗？可以把这个小徽章贴进 README 或博客，链回本站详情页。',
+    copyBadge: '复制 Markdown 徽章',
     card: {
       save: '收藏',
       saved: '已收藏',
@@ -542,7 +557,7 @@ export const LOCALES = {
       sendApi: '通过 API 提交',
       openGithub: '打开预填好的 GitHub Issue',
       copyJson: '复制 JSON 数据',
-      apiHint: '提示：纯静态部署可直接使用 GitHub Issue 或复制 JSON；如需直接表单提交，请在 Cloudflare 绑定 KV 或设置 WEBHOOK_URL。',
+      apiHint: '表单投稿已直连 Cloudflare D1 数据库保存，也可随时改用 GitHub Issue 或复制 JSON。',
     },
     favorites: {
       seoTitle: '我的收藏 — Spaces for Muse',
@@ -653,6 +668,11 @@ export const LOCALES = {
     },
     hubsHeading: 'コミュニティハブ・人気スレッド',
     hubsSub: 'オープンソース集や話題の共有スレッドをチェック',
+    collectionsHeading: 'テーマ別まとめ・比較ガイド',
+    collectionsNav: { korean: '韓国語学習スペース特集', companions: 'AI コンパニオン特集', pets: 'バーチャルペット特集' },
+    badgeHeading: '掲載バッジ（作者向け）',
+    badgeDesc: '作者・リポジトリ管理者の方は、README やブログにこのバッジを貼って掲載ページへリンクできます。',
+    copyBadge: 'Markdown バッジをコピー',
     card: {
       save: '保存',
       saved: '保存済み',
@@ -733,7 +753,7 @@ export const LOCALES = {
       sendApi: 'API で送信',
       openGithub: 'GitHub Issue を開く',
       copyJson: 'JSON をコピー',
-      apiHint: '静的運用では GitHub Issue または JSON コピーでそのまま使えます。直接送信を使う場合は Cloudflare で KV または WEBHOOK_URL を設定してください。',
+      apiHint: '送信内容は Cloudflare D1 データベースに直接保存されます。GitHub Issue や JSON コピーも引き続き利用できます。',
     },
     favorites: {
       seoTitle: '保存済みスペース — Spaces for Muse',

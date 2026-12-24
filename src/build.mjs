@@ -7,6 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, LOCALES, LOCALE_ORDER } from './data/locales.mjs';
 import { SPACES, HUBS, CATEGORY_PAGES } from './data/spaces.mjs';
+import { COLLECTIONS } from './data/collections.mjs';
+import { SPACE_FAQS } from './data/faqs.mjs';
 import { renderLayout, esc, localeUrl, absUrl } from './templates/layout.mjs';
 import { renderPinCard, renderFilterBar } from './templates/components.mjs';
 
@@ -43,6 +45,132 @@ function writePage(subpath, html) {
 function getAvailableImages() {
   if (!fs.existsSync(SPACES_IMG_DIR)) return new Set();
   return new Set(fs.readdirSync(SPACES_IMG_DIR).filter(f => /\.(webp|png|jpe?g|svg)$/i.test(f)));
+}
+
+function renderCollectionsStrip(localeCode) {
+  const t = LOCALES[localeCode];
+  const cards = COLLECTIONS.map(col => {
+    const tr = col.i18n[localeCode] || col.i18n.en;
+    return `<a class="hub-mini" href="${esc(localeUrl(localeCode, `/best/${col.slug}/`))}">
+      <span class="hub-mini-top">
+        <span>${esc(col.emoji)} ${esc(t.nav.guides)}</span>
+        <span style="color:${esc(col.accent)}">${col.spaceSlugs.length} Spaces →</span>
+      </span>
+      <strong>${esc(tr.shortTitle)}</strong>
+      <span class="hub-desc">${esc(tr.seoDesc)}</span>
+    </a>`;
+  }).join('\n      ');
+
+  return `<section class="section-block" aria-labelledby="collections-heading">
+    <div class="section-heading">
+      <h2 id="collections-heading">${esc(t.collectionsHeading)}</h2>
+      <a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)} →</a>
+    </div>
+    <div class="hub-strip" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      ${cards}
+    </div>
+  </section>`;
+}
+
+function buildCollectionPage(localeCode, col, availableImages) {
+  const t = LOCALES[localeCode];
+  const tr = col.i18n[localeCode] || col.i18n.en;
+  const subpath = `/best/${col.slug}/`;
+  const spaceMap = new Map(SPACES.map(s => [s.slug, s]));
+  const items = col.spaceSlugs.map(slug => spaceMap.get(slug)).filter(Boolean);
+  const cardsHtml = items.map(s => renderPinCard(s, localeCode, availableImages)).join('\n');
+
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.detail.home, item: absUrl(localeCode, '/') },
+        { '@type': 'ListItem', position: 2, name: tr.shortTitle, item: absUrl(localeCode, subpath) },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: tr.seoTitle,
+      description: tr.seoDesc,
+      numberOfItems: items.length,
+      itemListElement: items.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: (item.i18n[localeCode] || item.i18n.en).title,
+        url: absUrl(localeCode, `/space/${item.slug}/`),
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: tr.faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ];
+
+  const bodyHtml = `
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="${esc(localeUrl(localeCode, '/'))}">${esc(t.detail.home)}</a>
+          <span aria-hidden="true">/</span>
+          <a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a>
+          <span aria-hidden="true">/</span>
+          <span>${esc(tr.shortTitle)}</span>
+        </nav>
+        <h1>${esc(col.emoji)} ${esc(tr.title)}</h1>
+        <p>${esc(tr.intro)}</p>
+      </div>
+    </section>
+
+    <div class="container" style="padding:28px 20px 72px;">
+      <section class="info-card">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr>${tr.tableCols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${tr.tableRows.map(row => `<tr>${row.map((cell, i) => `<td>${i === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="masonry" data-masonry-grid data-initial-cat="all">
+          ${cardsHtml}
+        </div>
+      </section>
+
+      <section class="info-card section-block">
+        <h2>${esc(tr.remixHeading)}</h2>
+        <div class="remix-grid">
+          ${tr.remixes.map(r => `<div class="remix-card"><strong>✦ ${esc(r)}</strong></div>`).join('')}
+        </div>
+      </section>
+
+      <section class="section-block" style="max-width:900px;">
+        <h2 style="font-family:var(--font-display);font-size:26px;margin:0 0 12px">${esc(t.guides.faqTitle)}</h2>
+        <div class="faq-list">
+          ${tr.faqs.map(f => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+
+  return renderLayout({
+    localeCode,
+    subpath,
+    title: `${tr.seoTitle} — ${SITE.name}`,
+    description: tr.seoDesc,
+    activeNav: 'guides',
+    jsonLd,
+    bodyHtml,
+  });
 }
 
 function renderHubsStrip(localeCode) {
@@ -134,6 +262,7 @@ function buildHomePage(localeCode, availableImages) {
           <p>${esc(t.card.noResultsDesc)}</p>
           <button type="button" class="btn btn-secondary" data-reset-filters>${esc(t.card.resetFilters)}</button>
         </div>
+        ${renderCollectionsStrip(localeCode)}
         ${renderHubsStrip(localeCode)}
       </div>
     </section>
@@ -279,6 +408,9 @@ function buildDetailPage(localeCode, item, availableImages) {
       </div>
     </div>` : '';
 
+  const spaceFaqs = SPACE_FAQS[item.slug]?.[localeCode] || null;
+  const badgeMd = `[![Featured on Spaces for Muse](${SITE.domain}/badge.svg)](${absUrl(localeCode, subpath)})`;
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -295,13 +427,22 @@ function buildDetailPage(localeCode, item, availableImages) {
       name: tr.title,
       description: tr.summary,
       url: absUrl(localeCode, subpath),
-      image: hasRaster && !item.image.endsWith('.svg') ? `${SITE.domain}${item.image}` : `${SITE.domain}/assets/spaces/muse-talk.webp`,
+      image: hasRaster && !item.image.endsWith('.svg') ? `${SITE.domain}${item.image}` : `${SITE.domain}/assets/og-cover.png`,
       author: { '@type': 'Person', name: item.creator },
       inLanguage: t.htmlLang,
       datePublished: item.date,
       keywords: (item.tags || []).join(', '),
       sameAs: item.sourceUrl,
     },
+    ...(spaceFaqs ? [{
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: spaceFaqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }] : []),
   ];
 
   const bodyHtml = `
@@ -385,6 +526,20 @@ function buildDetailPage(localeCode, item, availableImages) {
           ${tr.limits ? `<div class="note-callout"><strong>${esc(t.detail.limitsHeading)}:</strong> ${esc(tr.limits)}</div>` : ''}
           ${techHtml}
           ${remixHtml}
+          ${spaceFaqs ? `<div class="info-card">
+            <h2>${esc(t.guides.faqTitle)}</h2>
+            <div class="faq-list" style="margin-top:8px">
+              ${spaceFaqs.map(f => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+            </div>
+          </div>` : ''}
+          <div class="info-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <h2 style="margin:0">${esc(t.badgeHeading)}</h2>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="${esc(badgeMd)}">${esc(t.copyBadge)}</button>
+            </div>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--ink-secondary)">${esc(t.badgeDesc)}</p>
+            <img src="/badge.svg" alt="Featured on Spaces for Muse" width="236" height="36">
+          </div>
         </div>
       </div>
 
@@ -400,13 +555,13 @@ function buildDetailPage(localeCode, item, availableImages) {
     </div>
   `;
 
-  const ogImg = hasRaster ? item.image : '/assets/spaces/muse-talk.webp';
+  const ogImg = hasRaster && !item.image.endsWith('.svg') ? item.image : '/assets/og-cover.png';
   return renderLayout({
     localeCode,
     subpath,
     title: `${tr.title} — ${SITE.name}`,
     description: tr.hook,
-    ogImage: ogImg.endsWith('.svg') ? '/assets/spaces/muse-talk.webp' : ogImg,
+    ogImage: ogImg,
     ogType: 'article',
     activeNav: item.type === 'skill' ? 'skills' : item.type === 'template' ? 'templates' : item.type === 'prompt' ? 'prompts' : 'home',
     jsonLd,
@@ -790,6 +945,7 @@ function buildSitemap() {
   const subpaths = [
     '/',
     ...CATEGORY_PAGES.map(k => `/${k}/`),
+    ...COLLECTIONS.map(c => `/best/${c.slug}/`),
     '/guides/',
     '/submit/',
     '/about/',
@@ -867,6 +1023,11 @@ for (const code of LOCALE_ORDER) {
 
   for (const catKey of CATEGORY_PAGES) {
     writePage(`${p}/${catKey}/`, buildCategoryPage(code, catKey, availableImages));
+    pageCount++;
+  }
+
+  for (const col of COLLECTIONS) {
+    writePage(`${p}/best/${col.slug}/`, buildCollectionPage(code, col, availableImages));
     pageCount++;
   }
 
