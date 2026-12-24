@@ -4,7 +4,7 @@
 export const SITE = {
   domain: 'https://spacesformuse.com',
   name: 'Spaces for Muse',
-  githubRepo: 'YOUR_GITHUB_USERNAME/spacesformuse',
+  githubRepo: 'wen2048/spacesformuse',
   officialSpacesHelpUrl: 'https://www.meta.com/help/superintelligence/2074655449783957/',
   officialMetaAnnouncement: 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/',
   updatedAt: '2026-12-24',

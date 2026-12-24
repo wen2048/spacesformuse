@@ -16,4 +16,4 @@ run_worker_first = ["/api/*"]
 
 [vars]
 SITE_URL = "https://spacesformuse.com"
-GITHUB_REPO = "YOUR_GITHUB_USERNAME/spacesformuse"
+GITHUB_REPO = "wen2048/spacesformuse"

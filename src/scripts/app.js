@@ -390,7 +390,7 @@
     const previewType = document.querySelector('[data-preview-type]');
     const previewCreator = document.querySelector('[data-preview-creator]');
     const statusBox = document.querySelector('[data-submit-status]');
-    const repoSlug = submitForm.getAttribute('data-repo') || 'YOUR_GITHUB_USERNAME/spacesformuse';
+    const repoSlug = submitForm.getAttribute('data-repo') || 'wen2048/spacesformuse';
 
     function buildPayload() {
       const fd = new FormData(submitForm);
