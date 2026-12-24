@@ -7,7 +7,7 @@ export const COLLECTIONS = [
     emoji: '🇰🇷',
     accent: '#B8426D',
     date: '2026-12-24',
-    spaceSlugs: ['idol-korean-study', 'idol-voice-korean', 'kawaii-korean-study', 'bunny-vocab-pet', 'daily-word-card'],
+    spaceSlugs: ['idol-korean-study', 'hangul-spark-quiz', 'idol-voice-korean', 'kawaii-korean-study', 'bunny-vocab-pet', 'daily-word-card'],
     i18n: {
       en: {
         shortTitle: 'Best Korean Learning Spaces',

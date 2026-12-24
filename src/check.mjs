@@ -43,12 +43,15 @@ for (const file of htmlFiles) {
   const rel = path.relative(DIST, file);
   const html = fs.readFileSync(file, 'utf8');
 
+  const isDemo = rel.startsWith(`demos${path.sep}`);
   if (!/<title>.+<\/title>/s.test(html)) errors.push(`${rel}: missing <title>`);
-  if (!/rel="canonical"/.test(html)) errors.push(`${rel}: missing canonical link`);
-  if (!/rel="alternate" hreflang="en"/.test(html)) errors.push(`${rel}: missing hreflang="en"`);
-  if (!/rel="alternate" hreflang="zh-Hant"/.test(html)) errors.push(`${rel}: missing hreflang="zh-Hant"`);
-  if (!/rel="alternate" hreflang="zh-Hans"/.test(html)) errors.push(`${rel}: missing hreflang="zh-Hans"`);
-  if (!/rel="alternate" hreflang="ja"/.test(html)) errors.push(`${rel}: missing hreflang="ja"`);
+  if (!isDemo) {
+    if (!/rel="canonical"/.test(html)) errors.push(`${rel}: missing canonical link`);
+    if (!/rel="alternate" hreflang="en"/.test(html)) errors.push(`${rel}: missing hreflang="en"`);
+    if (!/rel="alternate" hreflang="zh-Hant"/.test(html)) errors.push(`${rel}: missing hreflang="zh-Hant"`);
+    if (!/rel="alternate" hreflang="zh-Hans"/.test(html)) errors.push(`${rel}: missing hreflang="zh-Hans"`);
+    if (!/rel="alternate" hreflang="ja"/.test(html)) errors.push(`${rel}: missing hreflang="ja"`);
+  }
 
   // Validate JSON-LD blocks
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

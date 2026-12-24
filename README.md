@@ -44,6 +44,6 @@ npm run dev     # Starts local preview at http://127.0.0.1:4321/
 ## 中文简介
 
 **Spaces for Muse**（https://spacesformuse.com ）是一个非官方的 Muse 空间灵感墙与可复刻模板社区，支持英文、繁体中文、简体中文、日语四套独立 SEO 路径：
-- 收录 31 个真实社区案例（含 `muse-talk` 技术拆解与 Threads 热门玩法）+ 4 个开源合集/交流楼 + 3 篇高意向专题对比页。
+- 收录 **44 个精选案例与原创模板**（含 31 个社区/GitHub 案例 + 11 个最新开源 Muse Space/Skill 仓库 + 2 个原创可玩模板）+ **9 个开源合集/热门交流楼** + **3 篇高意向专题对比页** + **4 个浏览器内可直接试玩的互动 Demo**（`/demos/bunny-vocab/`、`/demos/daily-tarot/`、`/demos/pomodoro-buddy/`、`/demos/hangul-quiz/`）。
 - 每个详情页附「我也要做一个」一键复制起始指令、常见问答 FAQ、创作者收录徽章代码。
 - 投稿页已直连 Cloudflare D1 数据库保存（同时支持预填 GitHub Issue 与复制 JSON）。

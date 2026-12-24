@@ -353,9 +353,11 @@ function buildDetailPage(localeCode, item, availableImages) {
     ? t.detail.statusOss
     : item.verification === 'official'
       ? t.detail.statusOfficial
-      : item.verification === 'thread'
-        ? t.detail.statusThread
-        : t.detail.statusPublic;
+      : item.verification === 'original'
+        ? (t.detail.statusOriginal || 'Spaces for Muse Original')
+        : item.verification === 'thread'
+          ? t.detail.statusThread
+          : t.detail.statusPublic;
 
   const related = SPACES
     .filter(s => s.slug !== item.slug)
@@ -499,7 +501,8 @@ function buildDetailPage(localeCode, item, availableImages) {
           <p class="detail-summary">${esc(tr.summary)}</p>
 
           <div class="detail-actions">
-            <button type="button" class="btn btn-primary" data-save-slug="${esc(item.slug)}" data-label-save="${esc(t.card.save)}" data-label-saved="${esc(t.card.saved)}">
+            ${item.demoUrl ? `<a class="btn btn-primary" href="${esc(item.demoUrl)}">▶ ${esc(t.detail.tryDemo || 'Try Live Demo')}</a>` : ''}
+            <button type="button" class="btn ${item.demoUrl ? 'btn-secondary' : 'btn-primary'}" data-save-slug="${esc(item.slug)}" data-label-save="${esc(t.card.save)}" data-label-saved="${esc(t.card.saved)}">
               ♥ <span data-save-label>${esc(t.card.save)}</span>
             </button>
             <a class="btn btn-secondary" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.detail.openSource)} ↗</a>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimalist Daily Tarot — Spaces for Muse Live Demo</title>
+<meta name="description" content="Draw a gentle 1-card or 3-card minimalist tarot spread with flip animation and local journal.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root { --bg:#FAF6EE; --card:#FFFDF9; --ink:#1C1917; --muted:#78716C; --gold:#C47F16; --rose:#B8426D; --line:rgba(28,25,23,.1); }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; font-family:Georgia,"Iowan Old Style","PingFang TC",serif; background:linear-gradient(155deg,#FAF6EE,#FDF2F5 60%,#EFEAE1); color:var(--ink); padding:72px 18px 44px; display:flex; flex-direction:column; align-items:center; }
+  .top { position:fixed; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; font-family:-apple-system,sans-serif; }
+  .pill { background:#FFF; border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .wrap { width:100%; max-width:720px; text-align:center; }
+  h1 { font-size:34px; font-weight:600; margin-bottom:8px; }
+  .sub { font-family:-apple-system,sans-serif; color:var(--muted); font-size:14.5px; margin-bottom:20px; }
+  .controls { display:flex; gap:10px; justify-content:center; margin-bottom:28px; font-family:-apple-system,sans-serif; }
+  .btn { border:none; border-radius:999px; padding:11px 22px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; background:var(--ink); color:#FFF; }
+  .btn.alt { background:#FFF; color:var(--ink); border:1px solid var(--line); }
+  .spread { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin-bottom:24px; min-height:260px; }
+  .slot { width:190px; height:260px; perspective:900px; cursor:pointer; }
+  .inner { width:100%; height:100%; position:relative; transition:transform .6s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; }
+  .slot.flip .inner { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; border-radius:22px; border:1.5px solid #E5D8BD; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; box-shadow:0 16px 36px rgba(28,25,23,.09); }
+  .back { background:linear-gradient(145deg,#F3E6CE,#FDECF0); color:var(--gold); font-size:38px; }
+  .front { background:#FFFDF9; transform:rotateY(180deg); }
+  .sym { font-size:44px; margin-bottom:10px; }
+  .pos { font-family:-apple-system,sans-serif; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .cname { font-size:18px; font-weight:700; margin-bottom:8px; }
+  .cmsg { font-family:-apple-system,sans-serif; font-size:12.5px; line-height:1.45; color:var(--muted); }
+  .journal { background:#FFFDF9; border:1px solid var(--line); border-radius:22px; padding:18px; text-align:left; font-family:-apple-system,sans-serif; }
+  .journal textarea { width:100%; min-height:76px; margin-top:8px; padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--bg); font:inherit; font-size:13.5px; resize:vertical; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <a class="pill" href="/space/tarot-reading-space/">← Back to Space Card</a>
+    <a class="pill" href="/space/tarot-reading-space/#build-heading">Copy Muse Prompt</a>
+  </div>
+  <main class="wrap">
+    <h1>Daily Tarot Reflection</h1>
+    <p class="sub">Tap any card to flip it. Saved gently in your browser for reflection only.</p>
+    <div class="controls">
+      <button class="btn" id="oneBtn">Draw 1 Card</button>
+      <button class="btn alt" id="threeBtn">Draw 3-Card Spread</button>
+    </div>
+    <div class="spread" id="spread"></div>
+    <div class="journal">
+      <strong style="font-size:13.5px">Today’s quiet note</strong>
+      <textarea id="note" placeholder="Write one reflection from today’s card…"></textarea>
+    </div>
+  </main>
+<script>
+(() => {
+  const DECK = [
+    ['☀️','The Sun','Warm clarity is already within reach. Share one small thing you feel proud of today.'],
+    ['🌙','The Moon','Slow down before deciding. Quiet feelings often reveal the truest direction tomorrow.'],
+    ['🌹','The Rose','Tend gently to a habit, friendship, or idea that brings you calm joy.'],
+    ['⭐','The Star','A hopeful reset is underway. Keep taking one simple, steady step forward.'],
+    ['🌊','The Tide','Let go of rigid timelines today and move comfortably with the energy you have.'],
+    ['🕊️','The Dove','Clear, kind words can untangle tension faster than overthinking alone.'],
+    ['🌿','The Sprout','Small curiosity today turns into real momentum next month.'],
+    ['🏮','The Lantern','Light only the next step in front of you; the whole map can wait.']
+  ];
+  const spread = document.getElementById('spread');
+  const noteKey = 'sfm_tarot_' + new Date().toISOString().slice(0,10);
+  const noteEl = document.getElementById('note');
+  noteEl.value = localStorage.getItem(noteKey) || '';
+  noteEl.addEventListener('input', () => localStorage.setItem(noteKey, noteEl.value));
+
+  function draw(n) {
+    spread.innerHTML = '';
+    const labels = n === 1 ? ['Today'] : ['Past','Present','Next'];
+    const picks = [...DECK].sort(() => Math.random() - 0.5).slice(0, n);
+    picks.forEach((c, i) => {
+      const slot = document.createElement('div');
+      slot.className = 'slot';
+      slot.innerHTML = `<div class="inner">
+        <div class="face back">✦</div>
+        <div class="face front">
+          <div class="pos">${labels[i]}</div>
+          <div class="sym">${c[0]}</div>
+          <div class="cname">${c[1]}</div>
+          <div class="cmsg">${c[2]}</div>
+        </div>
+      </div>`;
+      slot.addEventListener('click', () => slot.classList.toggle('flip'));
+      spread.appendChild(slot);
+    });
+  }
+  document.getElementById('oneBtn').addEventListener('click', () => draw(1));
+  document.getElementById('threeBtn').addEventListener('click', () => draw(3));
+  draw(3);
+})();
+</script>
+</body>
+</html>

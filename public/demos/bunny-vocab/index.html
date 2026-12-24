@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed-a-Bunny Vocab Trainer — Spaces for Muse Live Demo</title>
+<meta name="description" content="Playable vocab pet trainer: answer flashcards to earn carrots and feed your fluffy bunny. Starter template by Spaces for Muse.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root { --bg:#FFF8E4; --card:#FFFDF9; --ink:#1C1917; --muted:#78716C; --amber:#C47F16; --carrot:#E25437; --sage:#2D6A54; --line:rgba(28,25,23,.09); }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC",sans-serif; background:linear-gradient(160deg,#FFF5D6,#FAF8F4 60%,#FCECE8); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:72px 18px 40px; }
+  .top { position:fixed; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; }
+  .pill { background:#FFF; border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .card { width:100%; max-width:480px; background:var(--card); border:1px solid var(--line); border-radius:32px; padding:26px; box-shadow:0 20px 54px rgba(196,127,22,.12); text-align:center; }
+  .stats { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:14px; font-weight:700; }
+  .bunny { font-size:74px; line-height:1; margin:6px 0; transition:transform .2s; }
+  .bunny.hop { transform:translateY(-14px) scale(1.08); }
+  .bar { height:10px; background:#EFEAE1; border-radius:999px; overflow:hidden; margin:8px auto 14px; max-width:220px; }
+  .bar > div { height:100%; background:#5CB797; transition:width .3s; }
+  .feed-btn { background:var(--carrot); color:#FFF; border:none; border-radius:999px; padding:8px 18px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; margin-bottom:18px; }
+  .feed-btn:disabled { opacity:.45; cursor:default; }
+  .deck-tabs { display:flex; gap:6px; justify-content:center; margin-bottom:14px; }
+  .tab { border:1px solid var(--line); background:#FAF8F4; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .tab.active { background:var(--ink); color:#FFF; border-color:var(--ink); }
+  .flash { background:#FFFBF0; border:1.5px solid #F2E2B8; border-radius:22px; padding:22px 16px; margin-bottom:14px; }
+  .word { font-size:32px; font-weight:800; }
+  .read { font-size:13.5px; color:var(--muted); margin-top:4px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .opt { padding:12px; border-radius:14px; border:1.5px solid var(--line); background:#FFF; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .opt.ok { background:#E6F2ED; border-color:var(--sage); color:var(--sage); }
+  .opt.bad { background:#FCECE8; border-color:var(--carrot); color:var(--carrot); }
+  .msg { font-size:13px; color:var(--muted); margin-top:12px; min-height:20px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <a class="pill" href="/space/bunny-vocab-pet/">← Back to Space Card</a>
+    <a class="pill" href="/space/bunny-vocab-pet/#build-heading">Copy Muse Prompt</a>
+  </div>
+  <main class="card">
+    <div class="stats">
+      <span>🥕 <span id="carrots">0</span></span>
+      <span>🔥 Streak: <span id="streak">0</span></span>
+      <span>Mood: <span id="mood">80</span>%</span>
+    </div>
+    <div class="bunny" id="bunny">🐰</div>
+    <div class="bar"><div id="bar" style="width:80%"></div></div>
+    <button class="feed-btn" id="feedBtn">Feed 1 Carrot (+10% mood)</button>
+    <div class="deck-tabs">
+      <button class="tab active" data-deck="ja">Japanese</button>
+      <button class="tab" data-deck="ko">Korean</button>
+    </div>
+    <div class="flash">
+      <div class="word" id="word"></div>
+      <div class="read" id="read"></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="msg" id="msg">Answer correctly to earn carrots for your bunny!</div>
+  </main>
+<script>
+(() => {
+  const DECKS = {
+    ja: [
+      ['おはよう','ohayou','Good morning'],['ありがとう','arigatou','Thank you'],['おいしい','oishii','Delicious'],
+      ['ねこ','neko','Cat'],['みず','mizu','Water'],['ほん','hon','Book'],['そら','sora','Sky'],['ともだち','tomodachi','Friend']
+    ],
+    ko: [
+      ['안녕','annyeong','Hi / Bye'],['고마워','gomawo','Thank you'],['맛있다','masitda','Delicious'],
+      ['토끼','tokki','Bunny'],['물','mul','Water'],['책','chaek','Book'],['하늘','haneul','Sky'],['친구','chingu','Friend']
+    ]
+  };
+  const S = JSON.parse(localStorage.getItem('sfm_bunny_v1') || '{"carrots":2,"streak":0,"mood":80}');
+  let deck = 'ja', cur = null, locked = false;
+  const save = () => localStorage.setItem('sfm_bunny_v1', JSON.stringify(S));
+  const sync = () => {
+    document.getElementById('carrots').textContent = S.carrots;
+    document.getElementById('streak').textContent = S.streak;
+    document.getElementById('mood').textContent = S.mood;
+    document.getElementById('bar').style.width = S.mood + '%';
+    document.getElementById('feedBtn').disabled = S.carrots < 1;
+  };
+  function draw() {
+    locked = false;
+    const list = DECKS[deck];
+    cur = list[Math.floor(Math.random() * list.length)];
+    document.getElementById('word').textContent = cur[0];
+    document.getElementById('read').textContent = cur[1];
+    const pool = [cur[2]];
+    while (pool.length < 4) {
+      const m = list[Math.floor(Math.random() * list.length)][2];
+      if (!pool.includes(m)) pool.push(m);
+    }
+    pool.sort(() => Math.random() - 0.5);
+    const opts = document.getElementById('opts');
+    opts.innerHTML = '';
+    pool.forEach(val => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = val;
+      b.addEventListener('click', () => {
+        if (locked) return;
+        locked = true;
+        if (val === cur[2]) {
+          b.classList.add('ok'); S.carrots++; S.streak++;
+          document.getElementById('msg').textContent = 'Yay! +1 🥕 earned!';
+        } else {
+          b.classList.add('bad'); S.streak = 0;
+          [...opts.children].forEach(c => { if (c.textContent === cur[2]) c.classList.add('ok'); });
+          document.getElementById('msg').textContent = `Close! "${cur[0]}" means ${cur[2]}.`;
+        }
+        save(); sync();
+        setTimeout(draw, 1100);
+      });
+      opts.appendChild(b);
+    });
+  }
+  document.getElementById('feedBtn').addEventListener('click', () => {
+    if (S.carrots < 1) return;
+    S.carrots--; S.mood = Math.min(100, S.mood + 10); save(); sync();
+    const bunny = document.getElementById('bunny');
+    bunny.classList.add('hop');
+    document.getElementById('msg').textContent = 'Munch munch! Your bunny is so happy! ✨';
+    setTimeout(() => bunny.classList.remove('hop'), 350);
+  });
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active'); deck = t.dataset.deck; draw();
+  }));
+  sync(); draw();
+})();
+</script>
+</body>
+</html>

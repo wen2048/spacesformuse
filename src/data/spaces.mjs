@@ -1,9 +1,10 @@
 // Unified catalog export
 import { SPACES_A } from './spaces-a.mjs';
-import { SPACES_B, HUBS } from './spaces-b.mjs';
+import { SPACES_B, HUBS as HUBS_BASE } from './spaces-b.mjs';
+import { SPACES_C, EXTRA_HUBS } from './spaces-c.mjs';
 
-export const SPACES = [...SPACES_A, ...SPACES_B].sort((a, b) => a.order - b.order);
-export { HUBS };
+export const SPACES = [...SPACES_A, ...SPACES_B, ...SPACES_C].sort((a, b) => a.order - b.order);
+export const HUBS = [...HUBS_BASE, ...EXTRA_HUBS].sort((a, b) => b.signalScore - a.signalScore);
 export const ALL_ITEMS = [...SPACES, ...HUBS];
 
 export const CATEGORY_KEYS = [

@@ -55,7 +55,7 @@ export function renderPinCard(item, localeCode, availableImages) {
         </button>
       </div>
       <a href="${esc(href)}" tabindex="-1" aria-hidden="true">${mediaHtml}</a>
-      ${hasPrompt ? `<div class="pin-hover-cta"><button class="quick-copy-btn" type="button" data-copy-text="${esc(tr.prompt)}">⧉ ${esc(t.card.copyPrompt)}</button></div>` : ''}
+      ${(hasPrompt || item.demoUrl) ? `<div class="pin-hover-cta" style="display:flex;gap:6px;">${item.demoUrl ? `<a class="quick-copy-btn" style="background:var(--accent);" href="${esc(item.demoUrl)}">▶ Demo</a>` : ''}${hasPrompt ? `<button class="quick-copy-btn" type="button" data-copy-text="${esc(tr.prompt)}">⧉ ${esc(t.card.copyPrompt)}</button>` : ''}</div>` : ''}
     </div>
     <div class="pin-body">
       <h2 class="pin-title"><a href="${esc(href)}">${esc(tr.title)}</a></h2>

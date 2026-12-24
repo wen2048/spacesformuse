@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Pomodoro Focus Buddy — Spaces for Muse Live Demo</title>
+<meta name="description" content="Try an interactive Pomodoro focus buddy Space built by Spaces for Muse. 25/5/15 timer, blinking mascot, chime & local session log.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root { --bg:#FAF8F4; --card:#FFFFFF; --ink:#1C1917; --muted:#78716C; --accent:#E25437; --sage:#2D6A54; --soft:#FCECE8; --line:rgba(28,25,23,.09); }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC",sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
+  .top { position:fixed; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; }
+  .pill-link { background:var(--card); border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .pill-link:hover { border-color:var(--accent); color:var(--accent); }
+  .card { width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:32px; padding:32px 26px; text-align:center; box-shadow:0 20px 54px rgba(28,25,23,.08); }
+  .modes { display:flex; gap:8px; justify-content:center; margin-bottom:22px; }
+  .mode { border:1px solid var(--line); background:var(--bg); color:var(--muted); padding:7px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
+  .mode.active { background:var(--ink); color:#FFF; border-color:var(--ink); }
+  .ring-wrap { position:relative; width:236px; height:236px; margin:0 auto 14px; }
+  svg.ring { width:236px; height:236px; transform:rotate(-90deg); }
+  .buddy { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+  .face { width:92px; height:92px; border-radius:50%; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; transition:background .3s; }
+  .face.break { background:#E6F2ED; }
+  .eyes { display:flex; gap:24px; margin-bottom:8px; }
+  .eye { width:10px; height:10px; border-radius:50%; background:#2A221F; transition:transform .12s; }
+  .eye.blink { transform:scaleY(.15); }
+  .mouth { width:22px; height:10px; border-bottom:3.5px solid #2A221F; border-radius:0 0 20px 20px; }
+  .time { font-size:44px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-bottom:6px; }
+  .msg { font-size:13.5px; color:var(--muted); margin-bottom:18px; min-height:20px; }
+  .task-input { width:100%; padding:10px 14px; border-radius:14px; border:1px solid var(--line); background:var(--bg); font:inherit; font-size:14px; text-align:center; margin-bottom:18px; outline:none; }
+  .task-input:focus { border-color:var(--accent); }
+  .actions { display:flex; gap:10px; justify-content:center; margin-bottom:20px; }
+  .btn { border:none; border-radius:999px; padding:12px 26px; font:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#FFF; }
+  .btn-secondary { background:var(--bg); color:var(--ink); border:1px solid var(--line); }
+  .stats { padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .stats strong { color:var(--ink); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <a class="pill-link" href="/space/pomodoro-focus-buddy/">← Back to Space Card</a>
+    <a class="pill-link" href="/space/pomodoro-focus-buddy/#build-heading">Copy Muse Prompt</a>
+  </div>
+  <main class="card">
+    <div class="modes">
+      <button class="mode active" data-min="25" data-mode="focus">Focus 25m</button>
+      <button class="mode" data-min="5" data-mode="break">Short 5m</button>
+      <button class="mode" data-min="15" data-mode="break">Long 15m</button>
+    </div>
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="106" fill="none" stroke="#EFEAE1" stroke-width="14"/>
+        <circle id="prog" cx="120" cy="120" r="106" fill="none" stroke="#E25437" stroke-width="14" stroke-linecap="round" stroke-dasharray="666" stroke-dashoffset="0"/>
+      </svg>
+      <div class="buddy">
+        <div class="face" id="face"><div class="eyes"><span class="eye"></span><span class="eye"></span></div><div class="mouth"></div></div>
+      </div>
+    </div>
+    <div class="time" id="time">25:00</div>
+    <div class="msg" id="msg">Ready for a calm focus sprint!</div>
+    <input class="task-input" id="task" placeholder="What are you focusing on?">
+    <div class="actions">
+      <button class="btn btn-primary" id="toggle">Start</button>
+      <button class="btn btn-secondary" id="reset">Reset</button>
+    </div>
+    <div class="stats">Today completed: <strong id="count">0</strong> sessions · Original by <strong>Spaces for Muse</strong></div>
+  </main>
+<script>
+(() => {
+  const C = 2 * Math.PI * 106;
+  const prog = document.getElementById('prog'), timeEl = document.getElementById('time'), msgEl = document.getElementById('msg');
+  const toggleBtn = document.getElementById('toggle'), face = document.getElementById('face'), countEl = document.getElementById('count'), taskEl = document.getElementById('task');
+  const KEY = 'sfm_pomo_' + new Date().toISOString().slice(0,10);
+  let total = 25*60, left = total, timer = null, mode = 'focus';
+  let done = Number(localStorage.getItem(KEY) || 0);
+  countEl.textContent = done;
+  taskEl.value = localStorage.getItem('sfm_pomo_task') || '';
+  taskEl.addEventListener('input', () => localStorage.setItem('sfm_pomo_task', taskEl.value));
+
+  function chime() {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = 528;
+      g.gain.setValueAtTime(0.001, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.18, ac.currentTime + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 1.1);
+      o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 1.15);
+    } catch {}
+  }
+
+  function render() {
+    const m = String(Math.floor(left/60)).padStart(2,'0'), s = String(left%60).padStart(2,'0');
+    timeEl.textContent = `${m}:${s}`;
+    prog.style.strokeDashoffset = String(C * (1 - left/total));
+    prog.style.stroke = mode === 'focus' ? '#E25437' : '#2D6A54';
+    face.classList.toggle('break', mode !== 'focus');
+  }
+
+  function stop() { clearInterval(timer); timer = null; toggleBtn.textContent = 'Start'; }
+
+  toggleBtn.addEventListener('click', () => {
+    if (timer) { stop(); msgEl.textContent = 'Paused — take a breath.'; return; }
+    toggleBtn.textContent = 'Pause';
+    msgEl.textContent = mode === 'focus' ? 'Staying right here with you ✨' : 'Enjoy your cozy break ☕';
+    timer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        left = 0; stop(); chime();
+        if (mode === 'focus') {
+          done++; localStorage.setItem(KEY, done); countEl.textContent = done;
+          msgEl.textContent = 'Session complete! Great work 🎉';
+        } else {
+          msgEl.textContent = 'Break finished — ready for another round?';
+        }
+      }
+      render();
+    }, 1000);
+  });
+
+  document.getElementById('reset').addEventListener('click', () => { stop(); left = total; msgEl.textContent = 'Reset and ready.'; render(); });
+  document.querySelectorAll('.mode').forEach(btn => btn.addEventListener('click', () => {
+    stop();
+    document.querySelectorAll('.mode').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode; total = Number(btn.dataset.min) * 60; left = total;
+    msgEl.textContent = mode === 'focus' ? 'Ready for a calm focus sprint!' : 'Time to stretch and sip water.';
+    render();
+  }));
+
+  setInterval(() => {
+    document.querySelectorAll('.eye').forEach(e => e.classList.add('blink'));
+    setTimeout(() => document.querySelectorAll('.eye').forEach(e => e.classList.remove('blink')), 140);
+  }, 3800);
+  render();
+})();
+</script>
+</body>
+</html>
