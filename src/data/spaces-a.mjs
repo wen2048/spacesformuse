@@ -101,7 +101,7 @@ export const SPACES_A = [
     difficulty: 'medium',
     date: '2026-12-19',
     image: '/assets/spaces/ai-mini-phone.webp',
-    imgWidth: 720,
+    imgWidth: 600,
     imgHeight: 960,
     accent: '#8D6CC9',
     creator: '@m1yz5z',
