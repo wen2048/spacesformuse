@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FCE4EE"/><stop offset="100%" stop-color="#FFF2F6"/></linearGradient>
+    <filter id="s" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#C85A82" flood-opacity="0.16"/></filter>
+  </defs>
+  <rect width="720" height="720" fill="url(#bg)"/>
+  <ellipse cx="360" cy="495" rx="236" ry="118" fill="#FFFDF9" filter="url(#s)"/>
+  <g filter="url(#s)">
+    <circle cx="275" cy="390" r="96" fill="#FFD3E3"/>
+    <circle cx="242" cy="382" r="9" fill="#3A2830"/><circle cx="308" cy="382" r="9" fill="#3A2830"/>
+    <ellipse cx="222" cy="404" rx="14" ry="8" fill="#F29CB4"/><ellipse cx="328" cy="404" rx="14" ry="8" fill="#F29CB4"/>
+    <path d="M262 404 q13 12 26 0" fill="none" stroke="#3A2830" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="465" cy="422" rx="84" ry="68" fill="#FFFDF9"/>
+    <polygon points="402,382 414,334 446,368" fill="#FFFDF9"/>
+    <polygon points="528,382 516,334 484,368" fill="#FFFDF9"/>
+    <circle cx="440" cy="414" r="8" fill="#3A2830"/><circle cx="490" cy="414" r="8" fill="#3A2830"/>
+    <ellipse cx="422" cy="430" rx="12" ry="7" fill="#FAD0DD"/><ellipse cx="508" cy="430" rx="12" ry="7" fill="#FAD0DD"/>
+  </g>
+  <path d="M366 210 c-14 -28 -54 -18 -54 16 0 30 54 58 54 58 s54 -28 54 -58 c0 -34 -40 -44 -54 -16z" fill="#E87A9F" filter="url(#s)"/>
+  <circle cx="176" cy="210" r="16" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="556" cy="240" r="22" fill="#FFFFFF" opacity="0.8"/>
+</svg>

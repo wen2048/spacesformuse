@@ -341,6 +341,36 @@ function buildCategoryPage(localeCode, catKey, availableImages) {
   });
 }
 
+function renderThreadsEmbed(sourceUrl, localeCode) {
+  if (!sourceUrl || !/^https:\/\/www\.threads\.com\/@[^/]+\/post\/[A-Za-z0-9_-]+/.test(sourceUrl)) {
+    return '';
+  }
+  const cleanUrl = sourceUrl.split('?')[0];
+  const postId = cleanUrl.split('/post/')[1].split('/')[0];
+  const heading = {
+    en: 'Original Threads Post (Live Embed)',
+    'zh-tw': 'Threads 原貼文（官方內嵌）',
+    'zh-cn': 'Threads 原帖（官方嵌入）',
+    ja: 'Threads 元投稿（公式埋め込み）',
+  }[localeCode] || 'Original Threads Post';
+  const viewLabel = {
+    en: 'View on Threads',
+    'zh-tw': '在 Threads 查看',
+    'zh-cn': '在 Threads 查看',
+    ja: 'Threads で見る',
+  }[localeCode] || 'View on Threads';
+
+  return `<div class="info-card">
+    <h2>${esc(heading)}</h2>
+    <div style="background:#FFF;border-radius:18px;padding:6px;overflow:hidden;">
+      <blockquote class="text-post-media" data-text-post-permalink="${esc(cleanUrl)}" data-text-post-version="0" id="ig-tp-${esc(postId)}" style="background:#FFF;border-width:1px;border-style:solid;border-color:#00000026;border-radius:16px;max-width:650px;margin:0 auto;min-width:260px;padding:0;width:100%;">
+        <a href="${esc(cleanUrl)}" target="_blank" rel="noopener noreferrer" style="background:#FFFFFF;display:block;padding:28px 20px;text-align:center;text-decoration:none;color:#000;font-weight:600;font-size:15px;">${esc(viewLabel)} ↗</a>
+      </blockquote>
+      <script async src="https://www.threads.com/embed.js"></script>
+    </div>
+  </div>`;
+}
+
 function buildDetailPage(localeCode, item, availableImages) {
   const t = LOCALES[localeCode];
   const tr = item.i18n[localeCode] || item.i18n.en;
@@ -460,6 +490,7 @@ function buildDetailPage(localeCode, item, availableImages) {
       <div class="detail-grid">
         <div class="detail-media-col">
           <div class="detail-cover">${coverHtml}</div>
+          ${renderThreadsEmbed(item.sourceUrl, localeCode)}
 
           <div class="info-card">
             <div class="spec-grid">
