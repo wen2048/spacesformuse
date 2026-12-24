@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7F1FC"/><stop offset="100%" stop-color="#FCECE8"/></linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="44%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="100%" stop-color="#E4D9F7" stop-opacity="0"/></radialGradient>
+    <filter id="s" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#564AA8" flood-opacity="0.14"/></filter>
+  </defs>
+  <rect width="720" height="960" fill="url(#bg)"/>
+  <circle cx="360" cy="400" r="300" fill="url(#halo)"/>
+  <circle cx="360" cy="400" r="215" fill="none" stroke="#8D6CC9" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="6 10"/>
+  <circle cx="360" cy="400" r="165" fill="none" stroke="#E25437" stroke-opacity="0.2" stroke-width="2"/>
+  <g filter="url(#s)">
+    <rect x="290" y="255" width="140" height="225" rx="70" fill="#FFFDF9"/>
+    <rect x="308" y="275" width="104" height="122" rx="52" fill="#E8DFF8"/>
+    <path d="M320 315 h80 M320 335 h80 M320 355 h80" stroke="#8D6CC9" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+    <rect x="348" y="480" width="24" height="92" rx="12" fill="#C9B8EB"/>
+    <rect x="275" y="562" width="170" height="26" rx="13" fill="#8D6CC9"/>
+  </g>
+  <g filter="url(#s)">
+    <rect x="118" y="640" width="230" height="150" rx="22" fill="#FFFFFF" transform="rotate(-7 233 715)"/>
+    <rect x="148" y="672" width="130" height="16" rx="8" fill="#F4C7D8" transform="rotate(-7 233 715)"/>
+    <rect x="148" y="704" width="168" height="12" rx="6" fill="#EAE4F5" transform="rotate(-7 233 715)"/>
+    <rect x="148" y="728" width="120" height="12" rx="6" fill="#EAE4F5" transform="rotate(-7 233 715)"/>
+  </g>
+  <g filter="url(#s)">
+    <rect x="372" y="660" width="230" height="145" rx="22" fill="#FFF8F3" transform="rotate(6 487 732)"/>
+    <path d="M415 735 q20 -35 40 0 t40 0 t40 0" fill="none" stroke="#E25437" stroke-width="6" stroke-linecap="round" transform="rotate(6 487 732)"/>
+  </g>
+  <path d="M560 220 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10z" fill="#E25437" opacity="0.65"/>
+  <path d="M165 280 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z" fill="#8D6CC9" opacity="0.6"/>
+  <circle cx="520" cy="510" r="14" fill="#F4B6C2"/>
+  <circle cx="195" cy="480" r="10" fill="#B8E0D2"/>
+</svg>

@@ -1,0 +1,10 @@
+# Convenience short routes and legacy aliases
+/muse-talk /space/muse-talk/ 301
+/zh /zh-tw/ 302
+/zh-hant /zh-tw/ 301
+/zh-hant/* /zh-tw/:splat 301
+/zh-hans /zh-cn/ 301
+/zh-hans/* /zh-cn/:splat 301
+/jp /ja/ 301
+/jp/* /ja/:splat 301
+/spaces/* /space/:splat 301

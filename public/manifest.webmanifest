@@ -1,0 +1,17 @@
+{
+  "name": "Spaces for Muse",
+  "short_name": "SpacesForMuse",
+  "description": "Discover creative Muse Spaces, templates, prompts, and skills built by the community.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#E85D3F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

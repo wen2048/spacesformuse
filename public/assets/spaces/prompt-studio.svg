@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6F2EC"/><stop offset="100%" stop-color="#EFE8FC"/></linearGradient>
+    <filter id="s" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3E355C" flood-opacity="0.14"/></filter>
+  </defs>
+  <rect width="720" height="540" fill="url(#bg)"/>
+  <g filter="url(#s)">
+    <rect x="64" y="56" width="190" height="220" rx="14" fill="#FFFFFF" transform="rotate(-5 159 166)"/>
+    <rect x="82" y="74" width="154" height="148" rx="8" fill="#FADCD4" transform="rotate(-5 159 166)"/>
+    <circle cx="158" cy="142" r="42" fill="#E87A64" opacity="0.7" transform="rotate(-5 159 166)"/>
+    <circle cx="159" cy="64" r="9" fill="#C49B63"/>
+  </g>
+  <g filter="url(#s)">
+    <rect x="274" y="70" width="186" height="218" rx="14" fill="#FFFFFF" transform="rotate(3 367 179)"/>
+    <rect x="292" y="88" width="150" height="146" rx="8" fill="#D9ECE4" transform="rotate(3 367 179)"/>
+    <path d="M300 220 L352 140 L404 196 L434 156 L440 230 H300 Z" fill="#3D7A64" opacity="0.7" transform="rotate(3 367 179)"/>
+    <circle cx="367" cy="76" r="9" fill="#C49B63"/>
+  </g>
+  <g filter="url(#s)">
+    <rect x="478" y="64" width="184" height="214" rx="14" fill="#FFFFFF" transform="rotate(-4 570 171)"/>
+    <rect x="496" y="82" width="148" height="144" rx="8" fill="#E3DDF9" transform="rotate(-4 570 171)"/>
+    <circle cx="570" cy="150" r="44" fill="#7D6EC9" opacity="0.6" transform="rotate(-4 570 171)"/>
+    <circle cx="570" cy="70" r="9" fill="#C49B63"/>
+  </g>
+  <g filter="url(#s)">
+    <rect x="92" y="316" width="536" height="160" rx="26" fill="#FFFFFF"/>
+    <rect x="128" y="352" width="190" height="18" rx="9" fill="#564AA8" opacity="0.75"/>
+    <rect x="128" y="388" width="380" height="14" rx="7" fill="#E8E3DC"/>
+    <rect x="128" y="418" width="310" height="14" rx="7" fill="#E8E3DC"/>
+    <rect x="526" y="366" width="68" height="62" rx="16" fill="#E25437"/>
+  </g>
+</svg>

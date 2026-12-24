@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BEE3F2"/><stop offset="65%" stop-color="#FCE8CE"/><stop offset="100%" stop-color="#F9C5A8"/></linearGradient>
+    <filter id="s" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#8A3E2A" flood-opacity="0.16"/></filter>
+  </defs>
+  <rect width="720" height="540" fill="url(#sky)"/>
+  <circle cx="520" cy="180" r="74" fill="#FFF3D4" opacity="0.9"/>
+  <path d="M0 320 Q180 230 360 310 T720 290 V540 H0 Z" fill="#6BB3C4"/>
+  <path d="M0 365 Q240 270 460 365 T720 350 V540 H0 Z" fill="#82C49A"/>
+  <path d="M80 540 C160 400 320 385 520 540 Z" fill="#F2ECE2"/>
+  <path d="M235 540 C285 450 365 445 435 540" fill="none" stroke="#E2B272" stroke-width="5" stroke-dasharray="16 14"/>
+  <g filter="url(#s)">
+    <rect x="260" y="370" width="160" height="62" rx="22" fill="#E25437"/>
+    <path d="M294 374 L318 332 H374 L394 374 Z" fill="#FDECE8"/>
+    <circle cx="298" cy="434" r="24" fill="#2A2624"/><circle cx="386" cy="434" r="24" fill="#2A2624"/>
+    <circle cx="298" cy="434" r="9" fill="#FAF8F4"/><circle cx="386" cy="434" r="9" fill="#FAF8F4"/>
+  </g>
+  <rect x="115" y="190" width="32" height="120" rx="8" fill="#FFFDF9"/>
+  <rect x="115" y="218" width="32" height="22" fill="#E25437"/>
+  <polygon points="109,192 131,158 153,192" fill="#E25437"/>
+</svg>

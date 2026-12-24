@@ -1,0 +1,15 @@
+{
+  "name": "spaces-for-muse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spaces for Muse — Unofficial community gallery for discovering, previewing, and recreating Muse Spaces, templates, prompts, and skills.",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/build.mjs && node src/dev-server.mjs",
+    "check": "node src/check.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
