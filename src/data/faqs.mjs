@@ -118,4 +118,220 @@ export const SPACE_FAQS = {
       { q: '3D と 2.5D クォータービューどちらが良い？', a: 'スマホで軽快に動く 2.5D イラスト風なら、見た目と快適さを両立できます。' },
     ],
   },
+  'interactive-muse-buddy': {
+    en: [
+      { q: 'Is this a good first Muse Space for beginners?', a: 'Yes — it runs in a single view with zero external APIs or sensors. Start with one character orb, 4 expressions, and a time-of-day greeting.' },
+      { q: 'How can I make the companion feel more expressive without video?', a: 'Pair subtle CSS floating/breathing keyframes with 4–6 pre-generated reaction images that swap when tapped or replied to.' },
+    ],
+    'zh-tw': [
+      { q: '這是最適合新手的第一個 Muse 空間嗎？', a: '非常適合！單一畫面、不需任何外部 API 或權限，先放一個角色搭配 4 種表情與早晚問候就能完成。' },
+      { q: '不用影片也能讓角色看起來生動嗎？', a: '可以，用 CSS 呼吸微動畫搭配 4～6 張點擊切換表情圖，就能做出很療癒的手感。' },
+    ],
+    'zh-cn': [
+      { q: '这适合作为新手的第一个 Muse 空间吗？', a: '非常适合！单画面、零外部接口依赖，先做一个小角色搭配 4 种表情与早晚问候就能跑通。' },
+      { q: '不做视频怎么让角色显得生动？', a: '用 CSS 呼吸浮动动画加上 4–6 张点击切换的表情图片，轻量又治愈。' },
+    ],
+    ja: [
+      { q: '初めての Muse スペース作りに向いていますか？', a: 'はい。外部 API やセンサー不要の1画面構成なので、最初の相棒アプリにぴったりです。' },
+      { q: '動画なしで動きを出すコツは？', a: 'CSS のふわふわ揺れる動きと4〜6枚の表情切替だけで、十分かわいく反応します。' },
+    ],
+  },
+  'pink-muse-cat-nest': {
+    en: [
+      { q: 'Can I replace the mochi cat with my own pet?', a: 'Yes — upload 1–2 photos of your real pet and ask Muse to keep the pastel-pink room style while matching your pet’s colors.' },
+      { q: 'Does it include a cozy night mode?', a: 'Our starter prompt includes a warm night-lamp toggle that dims the pink room and adds gentle glowing fairy lights.' },
+    ],
+    'zh-tw': [
+      { q: '可以把貓咪糰子換成自家主子嗎？', a: '可以！附上 1～2 張自家寵物照片，請 Muse 維持粉彩房間配色並套用寵物的毛色特徵。' },
+      { q: '可以加夜燈或睡前模式嗎？', a: '我們的起始指令已內建小夜燈切換，晚上打開會切換成暖黃串燈氛圍。' },
+    ],
+    'zh-cn': [
+      { q: '能把猫咪团子换成自家宠物吗？', a: '可以！上传 1–2 张宠物照片，让 Muse 在保持粉色房间画风的前提下还原毛色特征。' },
+      { q: '支持夜灯模式吗？', a: '起始指令已内置夜灯开关，夜晚打开会切换成暖黄串灯氛围。' },
+    ],
+    ja: [
+      { q: 'もち猫をうちのペットに変えられますか？', a: 'はい。写真を1〜2枚添付して「パステル部屋のテイストのまま色柄だけ合わせて」と指示できます。' },
+      { q: 'おやすみモードは作れますか？', a: 'スタータープロンプトに夜ランプ切替を組み込んであるので、寝る前の癒やし画面にもなります。' },
+    ],
+  },
+  'muse-travel-log': {
+    en: [
+      { q: 'How is this different from the Y2K Travel Dashboard?', a: 'Travel Log focuses on calm post-trip memories, postcards, and passport stamps; Y2K Travel Dashboard turns upcoming trips into playable itinerary levels with weather and budgets.' },
+      { q: 'Can I add photos for each day of the trip?', a: 'Yes — include an optional local photo slot per day stop so memories stay organized chronologically.' },
+    ],
+    'zh-tw': [
+      { q: '這跟 Y2K 旅遊遊戲機有什麼不同？', a: '旅行紀錄手冊偏向溫柔的明信片回憶與印章整理；Y2K 旅遊儀表板則是行前倒數、天氣穿搭與任務闖關。' },
+      { q: '可以每天附照片嗎？', a: '可以，在指令中加上每日時間軸的相片欄位即可按順序保存回憶。' },
+    ],
+    'zh-cn': [
+      { q: '它和 Y2K 旅游仪表盘有什么区别？', a: '旅行记录手册偏治愈系明信片和印章归档；Y2K 旅游游戏机主打行前倒计时、天气穿搭和关卡式日程。' },
+      { q: '支持每天配照片吗？', a: '支持，在起始指令里保留照片槽位即可按日程整理。' },
+    ],
+    ja: [
+      { q: 'Y2K 旅行ダッシュボードとの違いは？', a: '旅行ログは旅の思い出・ポストカード記録向け、Y2K 旅行機は出発前の行程・天気・予算をゲーム化するツールです。' },
+      { q: '日ごとの写真枠を追加できますか？', a: 'はい。タイムライン各日に写真スロットを設けると振り返りが楽しくなります。' },
+    ],
+  },
+  'foodie-map': {
+    en: [
+      { q: 'Can Muse organize saved restaurants by neighborhood?', a: 'Yes — ask for filter tags by district, price tier, cuisine, and a “Want to Go vs. Visited” toggle.' },
+      { q: 'Is the interactive map automatic or list-based?', a: 'Starting with a clean card list + Google/Apple Maps quick links works reliably everywhere even without map API keys.' },
+    ],
+    'zh-tw': [
+      { q: '可以依捷運站或商圈分類口袋名單嗎？', a: '可以，加上區域、價位、料理類型標籤與「想去／已踩點」切換最實用。' },
+      { q: '沒有地圖 API 金鑰也能做美食地圖嗎？', a: '可以！先用卡片清單搭配一鍵開啟 Google Maps 連結，零金鑰就能在手機順暢使用。' },
+    ],
+    'zh-cn': [
+      { q: '能按商圈或地铁站分类餐厅吗？', a: '可以，搭配区域、人均、菜系标签和“想去／已打卡”切换非常方便。' },
+      { q: '没有地图 API Key 也能做吗？', a: '完全可以，用分类卡片＋一键跳转地图链接最轻快稳定。' },
+    ],
+    ja: [
+      { q: 'エリアや予算ごとに絞り込めますか？', a: 'はい。駅・ジャンル・価格帯タグと「行きたい／訪問済み」トグルを付けると便利です。' },
+      { q: '地図 API キーがなくても作れますか？', a: 'はい。カード一覧＋地図アプリへのワンタップリンクならキー不要ですぐ動きます。' },
+    ],
+  },
+  'star-talent-agency': {
+    en: [
+      { q: 'Can I turn my own OC or mascot into an idol agency game?', a: 'Yes — original characters work great and are completely safe to share publicly as web copies.' },
+      { q: 'What gameplay loops keep idle agency Spaces fun?', a: 'Pair training stats (Vocal / Dance / Charm) with fan-count milestones, tiny random events, and unlockable concert outfits.' },
+    ],
+    'zh-tw': [
+      { q: '可以用自己的原創角色開經紀公司嗎？', a: '當然可以！而且用原創角色更方便日後使用「發布到網頁」分享給朋友玩。' },
+      { q: '放置經營怎麼做才耐玩？', a: '加上歌唱／舞蹈／魅力數值、隨機通告事件與演唱會造型解鎖，玩起來更有成就感。' },
+    ],
+    'zh-cn': [
+      { q: '能用原创角色做经纪公司吗？', a: '非常推荐，原创角色后续公开分享网页时也更安心。' },
+      { q: '放置养成怎么增加趣味性？', a: '加入声乐／舞蹈／魅力属性、随机通告事件与演出服装解锁即可。' },
+    ],
+    ja: [
+      { q: 'オリジナルキャラで事務所経営できますか？', a: 'はい。Web 公開する場合もオリジナル設定なら権利面で安心です。' },
+      { q: '放置ゲームを楽しくするコツは？', a: 'ボーカル/ダンス/魅力のパラメータ、ランダムお仕事イベント、衣装解放を組み合わせるのが定番です。' },
+    ],
+  },
+  'idol-voice-korean': {
+    en: [
+      { q: 'Should copyrighted voice recordings be published publicly?', a: 'Keep any personal voice references strictly private. For public web copies, swap to browser TTS or your own recorded audio.' },
+      { q: 'How does slow-speed playback help beginners?', a: 'Switching between 0.75× and 1.0× playback makes Hangul batchim linking much easier to catch.' },
+    ],
+    'zh-tw': [
+      { q: '偶像聲音素材可以公開分享網頁嗎？', a: '建議僅限私人空間自行練習；公開分享時請改用瀏覽器語音合成或原創授權音檔。' },
+      { q: '為什麼要加慢速播放切換？', a: '初學者聽韓文連音變化時，用 0.75 倍與原速交替聽最容易聽懂。' },
+    ],
+    'zh-cn': [
+      { q: '偶像录音适合公开发布吗？', a: '仅建议个人私密学习使用；公开分享请替换为浏览器语音合成或原创授权音频。' },
+      { q: '慢速播放对新手有什么帮助？', a: '在 0.75 倍速与正常语速之间切换，更容易听清韩语连音规则。' },
+    ],
+    ja: [
+      { q: '音声素材の公開共有は注意が必要ですか？', a: 'はい。第三者の音声は個人利用にとどめ、Web 公開時はブラウザ音声や自作音源に差し替えてください。' },
+      { q: 'ゆっくり再生機能のメリットは？', a: '0.75倍速と通常速度を切り替えることで、韓国語の連音変化を聞き取りやすくなります。' },
+    ],
+  },
+  'custom-expense-tracker': {
+    en: [
+      { q: 'Where is my spending data saved?', a: 'For personal trackers generated as standalone HTML Spaces, entries stay in your browser localStorage unless you explicitly connect a backend or export CSV.' },
+      { q: 'Can I customize categories and currency?', a: 'Yes — simply specify TWD, JPY, USD, or CNY plus your exact spending buckets right inside the starter prompt.' },
+    ],
+    'zh-tw': [
+      { q: '記帳資料會存放在哪裡？', a: '一般單頁 HTML 空間預設儲存在你的瀏覽器本機（localStorage），建議定期加上「匯出 CSV」按鈕備份。' },
+      { q: '可以改成台幣／日圓或自訂分類嗎？', a: '可以，直接在起始指令裡註明幣別與你常花的分類即可。' },
+    ],
+    'zh-cn': [
+      { q: '记账数据保存在哪？', a: '单页 HTML 空间默认存在浏览器本地（localStorage），建议让 Muse 补一个“导出 CSV”方便备份。' },
+      { q: '能改币种和分类吗？', a: '可以，在指令里直接写明币种和你的日常消费类目即可。' },
+    ],
+    ja: [
+      { q: '家計簿データはどこに保存されますか？', a: '単一 HTML 構成ではブラウザの localStorage に保存されます。CSV 書き出しボタンを付けておくと安心です。' },
+      { q: '通貨やカテゴリは変更できますか？', a: 'はい。プロンプト内で日本円・外貨やよく使う費目を指定できます。' },
+    ],
+  },
+  'tarot-reading-space': {
+    en: [
+      { q: 'Can I try it right away without Muse?', a: 'Yes! Click “Try Live Demo” on this page to draw a daily tarot card directly in your browser (for entertainment & reflection).' },
+      { q: 'Can I swap the deck art or card meanings?', a: 'Definitely — paste your own affirmation deck or upload custom illustrations to create a completely unique reflection tool.' },
+    ],
+    'zh-tw': [
+      { q: '沒有 Muse 也能先體驗塔羅空間嗎？', a: '可以！直接點本頁的「立即線上試玩」就能在瀏覽器抽一張每日牌卡（僅供娛樂與自我覺察）。' },
+      { q: '能換成自己的肯定句卡組嗎？', a: '可以，只要在指令中提供你的牌義清單即可客製專屬卡牌。' },
+    ],
+    'zh-cn': [
+      { q: '没有 Muse 也能先玩吗？', a: '可以！点击本页“立即在线试玩”即可直接抽每日牌卡（仅供娱乐与自我反思）。' },
+      { q: '能换成自己的金句牌组吗？', a: '可以，把你的牌义文案放进提示词即可轻松定制。' },
+    ],
+    ja: [
+      { q: 'Muse がなくても試せますか？', a: 'はい。「ライブデモを試す」からそのままブラウザで今日の1枚を引けます（エンタメ用）。' },
+      { q: 'カードの内容をオリジナルにできますか？', a: 'はい。アファメーションや自作の絵柄リストに差し替えるだけで独自デッキが作れます。' },
+    ],
+  },
+  'xiangqi-battle-chess': {
+    en: [
+      { q: 'Does Battle Xiangqi require external sprites or audio files?', a: 'No — all pixel animations and synthesized battle sound effects are rendered directly inside the self-contained Muse Space.' },
+      { q: 'Can two people play on the same device?', a: 'Yes! It includes both local pass-and-play and 4 AI difficulty levels with saved Chinese notation move logs.' },
+    ],
+    'zh-tw': [
+      { q: '動態像素象棋需要額外下載圖片或音效檔嗎？', a: '不需要，所有像素角色動畫與合成音效都在單一 Space 內即時繪製產生。' },
+      { q: '支援雙人同機對戰嗎？', a: '支援！同時內建 4 段 AI 與雙人模式，並自動記錄中文棋譜。' },
+    ],
+    'zh-cn': [
+      { q: '需要额外加载图片或音频素材吗？', a: '不需要，像素动画和战斗音效均在单个 Space 内实时生成。' },
+      { q: '支持双人同机对战吗？', a: '支持，同时内置 4 档 AI 对手和中文棋谱存档。' },
+    ],
+    ja: [
+      { q: '外部の画像・音声ファイルは必要ですか？', a: 'いいえ。ドット絵アニメも効果音も単一スペース内で完結して生成されます。' },
+      { q: '2人対戦はできますか？', a: 'はい。同端末2人対戦と4段階 AI、棋譜保存に対応しています。' },
+    ],
+  },
+  'muse-two-spaces': {
+    en: [
+      { q: 'Does Space Cleanup delete Spaces automatically?', a: 'No — always review and confirm any cleanup list before allowing Muse to archive or delete unused Spaces.' },
+      { q: 'What is included in the Capability Dashboard?', a: 'It organizes your active Muse abilities and shortcuts in one overview panel, built from open-source code inside github.com/louissslx/muse-two-spaces.' },
+    ],
+    'zh-tw': [
+      { q: '空間清理工具會自動刪掉我的東西嗎？', a: '不會，執行任何整理或刪除前務必先人工確認保留清單。' },
+      { q: '能力庫儀表板是什麼？', a: '把你常用且已啟用的 Muse 能力集中列出成總覽面板，方便快速呼叫管理。' },
+    ],
+    'zh-cn': [
+      { q: '空间清理工具会自动删除空间吗？', a: '不会，执行任何清理或删除前请务必人工确认清单。' },
+      { q: '能力库仪表盘有什么用？', a: '把常用和已启用的 Muse 能力集中展示，方便快速查阅和管理。' },
+    ],
+    ja: [
+      { q: '自動でスペースを削除してしまいますか？', a: 'いいえ。削除・整理操作の前には必ず対象リストを確認してください。' },
+      { q: '能力ライブラリダッシュボードとは？', a: '自分の Muse で使える機能を一覧化して管理できる実用パネルです。' },
+    ],
+  },
+  'doujin-sales-manager': {
+    en: [
+      { q: 'Does my CSV sales file get uploaded anywhere?', a: 'By design, the browser parses your CSV locally so your booth numbers stay private; verify exact setup in the GitHub repo README.' },
+      { q: 'Can non-doujin indie sellers reuse this blueprint?', a: 'Yes — swap convention names for craft markets, Etsy shops, or pop-up events.' },
+    ],
+    'zh-tw': [
+      { q: 'CSV 銷售報表會上傳到外部伺服器嗎？', a: '設計採瀏覽器本機解析，建議依 GitHub README 確認欄位格式與執行方式。' },
+      { q: '非同人社團的小攤主也能套用嗎？', a: '可以，把展會場次改成市集、蝦皮或快閃店活動即可分析。' },
+    ],
+    'zh-cn': [
+      { q: 'CSV 销售文件会上传吗？', a: '支持浏览器本地解析以保护营收隐私；具体字段格式见 GitHub README。' },
+      { q: '非漫展小店也能用吗？', a: '可以，把场次替换成市集、网店活动或快闪店即可。' },
+    ],
+    ja: [
+      { q: '売上 CSV は外部に送信されますか？', a: 'ブラウザ上でのローカル解析を前提にしています。詳細は GitHub の README をご確認ください。' },
+      { q: '同人以外の小規模販売でも使えますか？', a: 'はい。ハンドメイドマルシェや EC ショップの売上集計にもそのまま応用できます。' },
+    ],
+  },
+  'pomodoro-focus-buddy': {
+    en: [
+      { q: 'Is the Pomodoro Focus Buddy free to play without signing in?', a: 'Yes — it is an original template built by Spaces for Muse. Click “Try Live Demo” to start a 25/5/15 session right away with localStorage stats.' },
+      { q: 'Can I turn it into a custom character timer in Muse?', a: 'Copy the starter prompt on this page into Meta Muse and swap the mascot, colors, or chime style.' },
+    ],
+    'zh-tw': [
+      { q: '需要登入或 Muse 帳號才能用嗎？', a: '不用！這是 Spaces for Muse 原創的可玩範本，點「立即線上試玩」就能在瀏覽器開啟 25/5/15 計時器並保存紀錄。' },
+      { q: '想換成自己的吉祥物怎麼做？', a: '複製本頁起始指令貼進 Meta Muse，把角色描述與配色改成你喜歡的風格即可。' },
+    ],
+    'zh-cn': [
+      { q: '需要登录或 Muse 账号才能体验吗？', a: '不需要！这是本站原创可玩模板，点击“立即在线试玩”即可开启 25/5/15 计时器并记录今日专注次数。' },
+      { q: '如何改成自己的角色？', a: '复制本页起始指令进 Meta Muse，替换角色外貌与配色即可二创。' },
+    ],
+    ja: [
+      { q: 'ログイン不要で今すぐ使えますか？', a: 'はい。当サイトオリジナルのテンプレートなので、「ライブデモを試す」からすぐ 25/5/15 タイマーを開始できます。' },
+      { q: '自分の好きなキャラに変更できますか？', a: 'スタータープロンプトを Meta Muse にコピーして、マスコットや配色を自由に書き換えられます。' },
+    ],
+  },
 };

@@ -20,9 +20,13 @@ An unofficial, zero-dependency, multilingual community gallery to **discover, co
   - [Best Virtual Pet & Habit-Gamification Spaces](https://spacesformuse.com/best/virtual-pet-habit-spaces/)
   - [Best Muse Hakoniwa & 3D Sandbox Worlds](https://spacesformuse.com/best/muse-hakoniwa-spaces/)
   - [Cozy Muse Room Spaces & Desk Setups](https://spacesformuse.com/best/muse-room-spaces/)
+  - [Meta Shared Spaces & Muse Network Guide](https://spacesformuse.com/best/shared-spaces-muse-network/)
+  - [Best Muse Space Games & Interactive Apps](https://spacesformuse.com/best/muse-game-spaces/)
+  - [Best Productivity & Utility Muse Spaces](https://spacesformuse.com/best/muse-productivity-spaces/)
+  - [Best Muse Study, Flashcard & Exam-Prep Spaces](https://spacesformuse.com/best/muse-study-apps/)
 - **Creator Submission Backend**: `/submit/` persists directly to **Cloudflare D1** (`POST /api/submit`, schema in [`schema.sql`](./schema.sql)), with optional `WEBHOOK_URL` notifications (Feishu/Discord/Slack) and zero-backend GitHub Issue / Copy JSON fallback.
 - **Embeddable Creator Badge**: Every Space page provides a copyable Markdown snippet using [`/badge.svg`](https://spacesformuse.com/badge.svg).
-- **Zero External Dependencies**: Pure Node.js SSG builds 361 HTML pages (357 generated + 4 interactive demos) in under 300ms.
+- **Zero External Dependencies**: Pure Node.js SSG builds 377 HTML pages (373 generated + 4 interactive demos) in under 300ms.
 
 ## Development & Verification
 
@@ -46,6 +50,6 @@ npm run dev     # Starts local preview at http://127.0.0.1:4321/
 ## 中文简介
 
 **Spaces for Muse**（https://spacesformuse.com ）是一个非官方的 Muse 空间灵感墙与可复刻模板社区，支持英文、繁体中文、简体中文、日语四套独立 SEO 路径：
-- 收录 **69 个精选案例与原创模板**（含 56 个 Threads/社区/GitHub 案例 + 11 个最新开源 Muse Space/Skill 仓库 + 2 个原创可玩模板）+ **10 个开源合集/热门交流楼** + **5 篇高意向专题对比页** + **4 个浏览器内可直接试玩的互动 Demo**；所有 Threads 条目优先使用原帖实拍封面（本地压缩 WebP），详情页均内嵌官方 Threads 帖子卡片（`embed.js`）。
+- 收录 **69 个精选案例与原创模板**（含 56 个 Threads/社区/GitHub 案例 + 11 个最新开源 Muse Space/Skill 仓库 + 2 个原创可玩模板）+ **10 个开源合集/热门交流楼** + **9 篇高意向专题对比页（含 Shared Spaces & Muse Network 新功能解析）** + **4 个浏览器内可直接试玩的互动 Demo**；所有 Threads 条目优先使用原帖实拍封面（本地压缩 WebP），详情页均内嵌官方 Threads 帖子卡片（`embed.js`）。
 - 每个详情页附「我也要做一个」一键复制起始指令、常见问答 FAQ、创作者收录徽章代码。
 - 投稿页已直连 Cloudflare D1 数据库保存（同时支持预填 GitHub Issue 与复制 JSON）。

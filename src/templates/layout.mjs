@@ -186,6 +186,10 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/prompts/'))}">${esc(t.nav.prompts)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/skills/'))}">${esc(t.nav.skills)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/shared-spaces-muse-network/'))}">${esc(t.collectionsNav?.shared || 'Shared Spaces & Muse Network')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-game-spaces/'))}">${esc(t.collectionsNav?.games || 'Muse Games')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-productivity-spaces/'))}">${esc(t.collectionsNav?.productivity || 'Productivity')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-study-apps/'))}">${esc(t.collectionsNav?.study || 'Study Apps')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/korean-learning-spaces/'))}">${esc(t.collectionsNav?.korean || 'Korean Study')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/ai-companion-voice-spaces/'))}">${esc(t.collectionsNav?.companions || 'Voice Companions')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/virtual-pet-habit-spaces/'))}">${esc(t.collectionsNav?.pets || 'Virtual Pets')}</a></li>

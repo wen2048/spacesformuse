@@ -10,8 +10,9 @@ export default {
     const url = new URL(request.url);
     const host = url.hostname.toLowerCase();
 
-    // Consolidate www -> apex domain for canonical SEO
-    if (host === 'www.spacesformuse.com') {
+    // Consolidate www and http -> canonical https://spacesformuse.com
+    const proto = (request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '')).toLowerCase();
+    if (host === 'www.spacesformuse.com' || (host === 'spacesformuse.com' && proto === 'http')) {
       return Response.redirect(`https://spacesformuse.com${url.pathname}${url.search}`, 301);
     }
 

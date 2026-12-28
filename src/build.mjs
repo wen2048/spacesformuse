@@ -532,12 +532,12 @@ function buildDetailPage(localeCode, item, availableImages) {
           <p class="detail-summary">${esc(tr.summary)}</p>
 
           <div class="detail-actions">
-            ${item.demoUrl ? `<a class="btn btn-primary" href="${esc(item.demoUrl)}"${/^https?:/.test(item.demoUrl) ? ' target="_blank" rel="noopener noreferrer"' : ''}>▶ ${esc(t.detail.tryDemo || 'Try Live Demo')}</a>` : ''}
+            ${item.demoUrl ? `<a class="btn btn-primary" href="${esc(item.demoUrl)}" data-track-event="demo_click" data-track-slug="${esc(item.slug)}"${/^https?:/.test(item.demoUrl) ? ' target="_blank" rel="noopener noreferrer"' : ''}>▶ ${esc(t.detail.tryDemo || 'Try Live Demo')}</a>` : ''}
             <button type="button" class="btn ${item.demoUrl ? 'btn-secondary' : 'btn-primary'}" data-save-slug="${esc(item.slug)}" data-label-save="${esc(t.card.save)}" data-label-saved="${esc(t.card.saved)}">
               ♥ <span data-save-label>${esc(t.card.save)}</span>
             </button>
-            <a class="btn btn-secondary" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.detail.openSource)} ↗</a>
-            ${item.repoUrl ? `<a class="btn btn-secondary" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.detail.openRepo)} ↗</a>` : ''}
+            <a class="btn btn-secondary" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" data-track-event="source_click" data-track-slug="${esc(item.slug)}">${esc(t.detail.openSource)} ↗</a>
+            ${item.repoUrl ? `<a class="btn btn-secondary" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" data-track-event="source_click" data-track-slug="${esc(item.slug)}">${esc(t.detail.openRepo)} ↗</a>` : ''}
             <button type="button" class="btn btn-ghost" data-share-url="${esc(absUrl(localeCode, subpath))}">${esc(t.detail.share)}</button>
           </div>
 
@@ -560,6 +560,16 @@ function buildDetailPage(localeCode, item, availableImages) {
           ${tr.limits ? `<div class="note-callout"><strong>${esc(t.detail.limitsHeading)}:</strong> ${esc(tr.limits)}</div>` : ''}
           ${techHtml}
           ${remixHtml}
+          ${(() => {
+            const matchedCols = COLLECTIONS.filter(c => c.spaceSlugs.includes(item.slug));
+            if (!matchedCols.length) return '';
+            return `<div class="info-card">
+              <h2>${esc(t.includedInHeading || 'Featured in these Guides')}</h2>
+              <div class="checklist-row" style="margin-top:8px">
+                ${matchedCols.map(c => `<a class="pill pill-iris" href="${esc(localeUrl(localeCode, `/best/${c.slug}/`))}">${esc(c.emoji)} ${esc((c.i18n[localeCode] || c.i18n.en).shortTitle)} →</a>`).join('')}
+              </div>
+            </div>`;
+          })()}
           ${spaceFaqs ? `<div class="info-card">
             <h2>${esc(t.guides.faqTitle)}</h2>
             <div class="faq-list" style="margin-top:8px">
@@ -704,6 +714,8 @@ function buildGuidesPage(localeCode) {
           ${g.faqs.map(f => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
         </div>
       </section>
+
+      ${renderCollectionsStrip(localeCode)}
     </div>
   `;
 

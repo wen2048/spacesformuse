@@ -19,6 +19,15 @@
     submitFallback: 'Direct API is not configured yet — use GitHub Issue or Copy JSON below.',
   };
 
+  /* ---------- Analytics Helper (GA4 / GTM safe wrapper) ---------- */
+  function track(eventName, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params || {});
+      }
+    } catch {}
+  }
+
   /* ---------- Toast ---------- */
   let toastRoot = document.querySelector('.toast-container');
   if (!toastRoot) {
@@ -94,12 +103,23 @@
   }
 
   document.addEventListener('click', (e) => {
+    const trackEl = e.target.closest('[data-track-event]');
+    if (trackEl) {
+      track(trackEl.getAttribute('data-track-event'), {
+        space_slug: trackEl.getAttribute('data-track-slug') || '',
+        link_url: trackEl.getAttribute('href') || '',
+      });
+    }
+
     const copyBtn = e.target.closest('[data-copy-target]');
     if (copyBtn) {
       e.preventDefault();
       const sel = copyBtn.getAttribute('data-copy-target');
       const targetEl = document.querySelector(sel);
-      if (targetEl) copyText(targetEl.textContent.trim());
+      if (targetEl) {
+        copyText(targetEl.textContent.trim());
+        track('copy_prompt', { space_slug: copyBtn.getAttribute('data-track-slug') || location.pathname });
+      }
       return;
     }
 
@@ -108,7 +128,10 @@
       e.preventDefault();
       e.stopPropagation();
       const txt = copyTextBtn.getAttribute('data-copy-text');
-      if (txt) copyText(txt);
+      if (txt) {
+        copyText(txt);
+        track('copy_prompt', { space_slug: copyTextBtn.getAttribute('data-track-slug') || location.pathname });
+      }
       return;
     }
 
@@ -116,6 +139,7 @@
     if (shareBtn) {
       e.preventDefault();
       const url = shareBtn.getAttribute('data-share-url') || window.location.href;
+      track('share_space', { space_slug: location.pathname });
       if (navigator.share) {
         navigator.share({ title: document.title, url }).catch(() => copyText(url));
       } else {
@@ -172,6 +196,7 @@
     if (idx === -1) {
       favs.push(slug);
       showToast(I18N.saved);
+      track('save_space', { space_slug: slug });
     } else {
       favs.splice(idx, 1);
       showToast(I18N.unsaved);
@@ -452,6 +477,7 @@
         if (res.ok && out.ok) {
           if (statusBox) statusBox.textContent = I18N.submitSuccess;
           showToast(I18N.submitSuccess);
+          track('submit_space', { space_slug: payload.slug, method: 'api' });
         } else {
           if (statusBox) statusBox.textContent = out.message || I18N.submitFallback;
           showToast(I18N.submitFallback);
