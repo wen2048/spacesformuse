@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1A33"/><stop offset="100%" stop-color="#352B59"/></linearGradient>
+    <filter id="g" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.3"/></filter>
+  </defs>
+  <rect width="720" height="720" fill="url(#bg)"/>
+  <circle cx="360" cy="360" r="270" fill="none" stroke="#E8C680" stroke-width="2" opacity="0.28"/>
+  <circle cx="140" cy="120" r="3" fill="#FFF3C4"/><circle cx="590" cy="150" r="4" fill="#FFF3C4"/><circle cx="620" cy="560" r="3" fill="#FFF3C4"/><circle cx="110" cy="580" r="3.5" fill="#FFF3C4"/>
+  <g filter="url(#g)" fill="none" stroke="#E8C680" stroke-width="3">
+    <rect x="116" y="116" width="488" height="488" rx="28" fill="#251F42" fill-opacity="0.85"/>
+    <line x1="238" y1="116" x2="238" y2="604"/>
+    <line x1="360" y1="116" x2="360" y2="238"/><line x1="360" y1="482" x2="360" y2="604"/>
+    <line x1="482" y1="116" x2="482" y2="604"/>
+    <line x1="116" y1="238" x2="604" y2="238"/>
+    <line x1="116" y1="360" x2="238" y2="360"/><line x1="482" y1="360" x2="604" y2="360"/>
+    <line x1="116" y1="482" x2="604" y2="482"/>
+  </g>
+  <circle cx="360" cy="360" r="64" fill="#3D326B" stroke="#E8C680" stroke-width="3"/>
+  <polygon points="360,308 374,346 412,360 374,374 360,412 346,374 308,360 346,346" fill="#F4D38B"/>
+  <rect x="142" y="150" width="70" height="14" rx="7" fill="#E8C680" opacity="0.65"/>
+  <rect x="508" y="150" width="70" height="14" rx="7" fill="#C29EEB" opacity="0.7"/>
+  <rect x="142" y="516" width="70" height="14" rx="7" fill="#C29EEB" opacity="0.65"/>
+  <rect x="508" y="516" width="70" height="14" rx="7" fill="#E8C680" opacity="0.7"/>
+</svg>

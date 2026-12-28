@@ -66,7 +66,7 @@ function renderCollectionsStrip(localeCode) {
       <h2 id="collections-heading">${esc(t.collectionsHeading)}</h2>
       <a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)} →</a>
     </div>
-    <div class="hub-strip" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+    <div class="hub-strip" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
       ${cards}
     </div>
   </section>`;
@@ -532,7 +532,7 @@ function buildDetailPage(localeCode, item, availableImages) {
           <p class="detail-summary">${esc(tr.summary)}</p>
 
           <div class="detail-actions">
-            ${item.demoUrl ? `<a class="btn btn-primary" href="${esc(item.demoUrl)}">▶ ${esc(t.detail.tryDemo || 'Try Live Demo')}</a>` : ''}
+            ${item.demoUrl ? `<a class="btn btn-primary" href="${esc(item.demoUrl)}"${/^https?:/.test(item.demoUrl) ? ' target="_blank" rel="noopener noreferrer"' : ''}>▶ ${esc(t.detail.tryDemo || 'Try Live Demo')}</a>` : ''}
             <button type="button" class="btn ${item.demoUrl ? 'btn-secondary' : 'btn-primary'}" data-save-slug="${esc(item.slug)}" data-label-save="${esc(t.card.save)}" data-label-saved="${esc(t.card.saved)}">
               ♥ <span data-save-label>${esc(t.card.save)}</span>
             </button>

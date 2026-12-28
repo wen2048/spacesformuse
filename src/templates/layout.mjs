@@ -189,6 +189,8 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/best/korean-learning-spaces/'))}">${esc(t.collectionsNav?.korean || 'Korean Study')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/ai-companion-voice-spaces/'))}">${esc(t.collectionsNav?.companions || 'Voice Companions')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/virtual-pet-habit-spaces/'))}">${esc(t.collectionsNav?.pets || 'Virtual Pets')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-hakoniwa-spaces/'))}">${esc(t.collectionsNav?.hakoniwa || 'Hakoniwa Sandbox')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-room-spaces/'))}">${esc(t.collectionsNav?.rooms || 'Character Rooms')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/submit/'))}">${esc(t.nav.submit)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/about/'))}">${esc(t.nav.about)}</a></li>
             <li><a href="/sitemap.xml">Sitemap</a> · <a href="/rss.xml">RSS</a></li>

@@ -28,9 +28,9 @@ export const SPACES_A = [
     permissions: ['1 character image', 'Microphone (mobile)', 'Audio playback'],
     tags: ['voice-call', 'ai-companion', 'skill', 'tts', 'asr', 'expressions'],
     i18n: {
-      en: {
-        title: 'muse-talk: Custom Voice-Call Companion',
-        hook: 'Upload one character image and persona description — Muse generates 10 expressions, voice options, and a voice-call UI.',
+      'en': {
+        title: 'muse-talk: 10-Expression Voice Call Companion (Setup & Limits)',
+        hook: 'Turn 1 image into a voice-calling AI companion with 10 expressions & voice picker. Full muse-talk Skill setup, tech stack & real device limits.',
         summary: 'An open-source Skill by @nyosegawa that turns Meta Muse into a customizable voice-calling AI companion. Instead of expensive real-time video generation, it swaps 10 pre-generated expression portraits in sync with conversation tone while remembering past chats.',
         limits: 'Primarily supports Japanese dialogue. Voice calls work on Android; Mac Chrome is text-input + voice-reply due to microphone permissions; iPhone is unverified; barge-in interruption is not supported; demo video trims wait times.',
         prompt: `Create a custom voice-call companion Space using the muse-talk Skill (github.com/nyosegawa/muse-talk).\n\nCharacter name: Haru (or your choice)\nPersonality: Warm, cheerful, slightly absent-minded, supportive\nVoice style: Gentle, natural young voice — generate a few voice options for me to audition\nAppearance: Based on the attached reference image\n\nPlease generate 10 distinct expression images (smiling, laughing, shy, surprised, thinking, sleepy, proud, worried, waving, calm), build a clean voice chat interface that switches expressions and tone per reply, and keep long-term memory of our conversations.`,
@@ -44,8 +44,8 @@ export const SPACES_A = [
         remixes: ['AI voice mock interviewer', 'Foreign language speaking partner', 'Desktop voice assistant with personality'],
       },
       'zh-tw': {
-        title: 'muse-talk：可打電話的 AI 角色伴侶',
-        hook: '給 Muse 一張角色圖與人設描述，自動生成 10 種表情、多個聲音試聽與專屬語音通話介面。',
+        title: 'muse-talk 教學：10 種表情 AI 語音通話伴侶、架構與限制',
+        hook: '給 Muse 一張圖自動生成 10 種表情與聲音試聽！完整整理 muse-talk 開源 Skill、語音架構與 Mac／iPhone 實測限制。',
         summary: '由 @nyosegawa 開源的 Skill 專案，把 Meta Muse 改造成可自訂形象、聲音、性格與記憶的語音伴侶。不靠高成本即時影片生成，而是依對話情緒切換 10 張預先生成的表情圖。',
         limits: '目前主要支援日語對話；Android 可正常語音通話；Mac Chrome 受麥克風權限限制僅支援打字輸入＋聽語音回覆；iPhone 尚未驗證；不支援語音打斷；示範影片有縮短實際等待時間。',
         prompt: `請參考 muse-talk Skill（github.com/nyosegawa/muse-talk）幫我建立一個專屬語音通話伴侶空間。\n\n角色名稱：小晴（可自行替換）\n性格設定：開朗、溫柔、有一點迷糊\n聲音風格：年輕溫柔的聲音，先提供幾個選項讓我試聽挑選\n外貌參考：我上傳的這張圖片\n\n請幫我生成 10 種不同表情圖片，建立會依對話內容自動切換表情與語氣的語音聊天介面，並記住我們之前聊過的事情。`,
@@ -59,8 +59,8 @@ export const SPACES_A = [
         remixes: ['AI 語音面試官', 'AI 外語口說陪練', '帶人格與形象的桌面語音助理'],
       },
       'zh-cn': {
-        title: 'muse-talk：可打电话的 AI 角色伴侣',
-        hook: '只需一张角色图和人设描述，Muse 自动生成 10 种表情、多种声音试听与专属语音通话界面。',
+        title: 'muse-talk 教程：10 种表情 AI 语音通话伴侣、架构与限制',
+        hook: '只需一张图自动生成 10 种表情与音色试听！完整整理 muse-talk 开源 Skill、技术栈与 Mac／iPhone 已知限制。',
         summary: '由 @nyosegawa 开源的 Skill 项目，把 Meta Muse 改造成可自定义形象、声音、性格和记忆的语音伴侣。不使用实时视频生成，而是根据对话情绪切换 10 张预生成表情图，大幅降低成本。',
         limits: '目前主要支持日语对话；Android 可正常语音通话；Mac Chrome 受麦克风权限限制仅支持打字输入＋听语音回复；iPhone 尚未验证；不支持语音打断；演示视频缩短了实际回复等待时间。',
         prompt: `请参考 muse-talk Skill（github.com/nyosegawa/muse-talk）帮我创建一个专属语音通话伴侣空间。\n\n角色名称：小晴（可自由替换）\n性格设定：开朗、温柔、有点迷糊\n声音风格：年轻温柔的声音，先提供多个选项供我试听选择\n外貌参考：我附上的这张图片\n\n请自动生成 10 种不同表情图片，创建会根据聊天内容切换表情与语气的语音界面，并记住我们之前的对话内容。`,
@@ -74,8 +74,8 @@ export const SPACES_A = [
         remixes: ['AI 语音面试官', 'AI 外语口语陪练', '带人格和形象的桌面语音助手'],
       },
       ja: {
-        title: 'muse-talk：カスタム音声通話コンパニオン',
-        hook: '画像1枚と設定を渡すだけで、10種類の表情・音声候補・専用通話UIを自動生成する Skill。',
+        title: 'muse-talk 使い方：10表情・音声通話・構成・制限まとめ',
+        hook: '画像1枚から10表情と声の試聴・通話UIを自動生成。muse-talk（ミューズトーク）の仕組みと Android／Mac／iPhone の制限を解説。',
         summary: '@nyosegawa 氏によるオープンソース Skill。リアルタイム動画生成ではなく、事前生成した10枚の表情画像を会話の感情に合わせて切り替えることで軽量に音声通話コンパニオンを実現します。',
         limits: '主に日本語会話に対応。Android は通話可能、Mac Chrome はマイク権限の制約でテキスト入力＋音声再生のみ、iPhone は未検証。割り込み非対応、デモ動画は待ち時間を短縮済み。',
         prompt: `muse-talk Skill（github.com/nyosegawa/muse-talk）を参考に、音声通話できる専用コンパニオンのスペースを作ってください。\n\n名前：ハル（自由に編集）\n性格：明るく優しくて少しドジ\n声：若くて優しい声（試聴候補を複数用意）\n見た目：添付した画像を参考\n\n10種類の表情画像を生成し、セリフごとに表情とトーンを切り替え、過去の会話を覚える通話UIを構築してください。`,
