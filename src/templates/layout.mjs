@@ -186,6 +186,9 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/prompts/'))}">${esc(t.nav.prompts)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/skills/'))}">${esc(t.nav.skills)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-widget-home-screen/'))}">${esc(t.collectionsNav?.widget || 'Widgets & Home Screen')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-space-examples/'))}">${esc(t.collectionsNav?.examples || '12 Space Examples')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-side-chat-guide/'))}">${esc(t.collectionsNav?.sidechat || 'Side Chat & Avatar')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/shared-spaces-muse-network/'))}">${esc(t.collectionsNav?.shared || 'Shared Spaces & Muse Network')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/muse-game-spaces/'))}">${esc(t.collectionsNav?.games || 'Muse Games')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/muse-productivity-spaces/'))}">${esc(t.collectionsNav?.productivity || 'Productivity')}</a></li>
