@@ -42,9 +42,10 @@ An unofficial, zero-dependency, multilingual community gallery to **discover, co
 Requires Node.js 20+:
 
 ```bash
-npm run build   # Builds static site into dist/
-npm run check   # Verifies links, assets, canonicals, hreflang, JSON-LD & sitemap
-npm run dev     # Starts local preview at http://127.0.0.1:4321/
+npm run build     # Builds static site into dist/ (including llms.txt & llms-full.txt)
+npm run check     # Verifies links, assets, canonicals, hreflang, JSON-LD, IndexNow key & sitemap
+npm run indexnow  # Pushes all sitemap URLs to IndexNow (Bing, Copilot, Yandex, Naver) after deploy
+npm run dev       # Starts local preview at http://127.0.0.1:4321/
 ```
 
 ## Deployment (Cloudflare Workers + D1)

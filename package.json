@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node src/build.mjs",
     "dev": "node src/build.mjs && node src/dev-server.mjs",
-    "check": "node src/check.mjs"
+    "check": "node src/check.mjs",
+    "indexnow": "node src/indexnow.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

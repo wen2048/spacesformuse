@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# LLM & AI Search Grounding Indexes
+# https://spacesformuse.com/llms.txt
+# https://spacesformuse.com/llms-full.txt
+
 Sitemap: https://spacesformuse.com/sitemap.xml

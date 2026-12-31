@@ -168,6 +168,8 @@
   if (sp.get('mods')) {
     state.mods = new Set(sp.get('mods').split(',').filter(m => MODS[m]));
   }
+  if (nameInput && sp.get('name')) nameInput.value = sp.get('name').slice(0, 80);
+  if (themeInput && sp.get('mascot')) themeInput.value = sp.get('mascot').slice(0, 80);
   if (langSelect) langSelect.value = state.lang;
 
   function syncButtons() {
@@ -316,16 +318,22 @@
 
   if (shareBtn) {
     shareBtn.addEventListener('click', () => {
-      const q = new URLSearchParams({
+      const params = {
         goal: state.goal,
         style: state.style,
         mods: [...state.mods].join(','),
         lang: state.lang,
-      });
+      };
+      const nVal = (nameInput?.value || '').trim().slice(0, 80);
+      const mVal = (themeInput?.value || '').trim().slice(0, 80);
+      if (nVal) params.name = nVal;
+      if (mVal) params.mascot = mVal;
+      const q = new URLSearchParams(params);
       const shareUrl = `${window.location.origin}${window.location.pathname}?${q.toString()}`;
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(shareUrl).catch(() => {});
       }
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'builder_share', { goal: state.goal, style: state.style }); } catch {}
       shareBtn.textContent = shareBtn.getAttribute('data-copied-label') || 'Copied!';
       setTimeout(() => { shareBtn.textContent = shareBtn.getAttribute('data-orig-label') || 'Copy recipe link'; }, 1800);
     });

@@ -373,6 +373,21 @@ function renderThreadsEmbed(sourceUrl, localeCode) {
   </div>`;
 }
 
+function inferBuilderGoal(item) {
+  const tags = new Set(item.tags || []);
+  const cats = new Set(item.categories || []);
+  if (tags.has('trpg') || tags.has('roleplay')) return 'trpg';
+  if (tags.has('travel') || item.slug.includes('travel')) return 'travel';
+  if (tags.has('3d-room') || tags.has('room') || item.slug.includes('room')) return 'room';
+  if (tags.has('hakoniwa') || tags.has('sandbox') || item.slug.includes('island')) return 'hakoniwa';
+  if (cats.has('learning')) return 'study';
+  if (cats.has('pets')) return 'pet';
+  if (cats.has('companions') || cats.has('fandom')) return 'companion';
+  if (cats.has('productivity')) return 'dashboard';
+  if (cats.has('games')) return 'hakoniwa';
+  return 'room';
+}
+
 function buildDetailPage(localeCode, item, availableImages) {
   const t = LOCALES[localeCode];
   const tr = item.i18n[localeCode] || item.i18n.en;
@@ -546,7 +561,10 @@ function buildDetailPage(localeCode, item, availableImages) {
           <section class="build-box" aria-labelledby="build-heading">
             <div class="build-box-head">
               <h2 id="build-heading">✨ ${esc(t.detail.buildTitle)}</h2>
-              <button type="button" class="btn btn-primary btn-sm" data-copy-target="#starter-prompt">${esc(t.detail.copyPrompt)}</button>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <a class="btn btn-secondary btn-sm" href="${esc(localeUrl(localeCode, `/builder/?goal=${inferBuilderGoal(item)}`))}" data-track-event="builder_from_space" data-track-slug="${esc(item.slug)}">🪄 ${esc({ en: 'Customize in Builder', 'zh-tw': '用指令產生器改寫', 'zh-cn': '用指令生成器改写', ja: 'ジェネレーターで調整' }[localeCode] || 'Customize in Builder')}</a>
+                <button type="button" class="btn btn-primary btn-sm" data-copy-target="#starter-prompt">${esc(t.detail.copyPrompt)}</button>
+              </div>
             </div>
             <p class="prompt-note">${esc(item.promptMode === 'source' ? t.detail.promptNoteSource : t.detail.promptNoteInspired)}</p>
             <pre class="prompt-block" id="starter-prompt">${esc(tr.prompt)}</pre>
@@ -1055,22 +1073,24 @@ ${items}
 function buildLlmsTxt() {
   const guideLines = COLLECTIONS.map(c => `- [${c.i18n.en.shortTitle}](${absUrl('en', `/best/${c.slug}/`)}): ${c.i18n.en.seoDesc}`).join('\n');
   const demoLines = SPACES.filter(s => s.demoUrl).map(s => `- [${s.i18n.en.title}](${absUrl('en', `/space/${s.slug}/`)}) — Demo: ${s.demoUrl.startsWith('http') ? s.demoUrl : `${SITE.domain}${s.demoUrl}`}`).join('\n');
-  const topSpaceLines = SPACES.slice(0, 20).map(s => `- [${s.i18n.en.title}](${absUrl('en', `/space/${s.slug}/`)}) (${s.type}, by ${s.creator}): ${s.i18n.en.hook}`).join('\n');
+  const hubLines = HUBS.map(h => `- [${h.i18n.en.title}](${h.sourceUrl}) (${h.platform}${h.signalText ? `, ${h.signalText}` : ''}): ${h.i18n.en.hook}`).join('\n');
+  const allSpaceLines = SPACES.map(s => `- [${s.i18n.en.title}](${absUrl('en', `/space/${s.slug}/`)}) (${s.type}, by ${s.creator}): ${s.i18n.en.hook}`).join('\n');
 
   return `# ${SITE.name}
 
 > Unofficial multilingual community gallery and replicable prompt/template/Skill directory for Meta Muse Spaces. Not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc.
 
 - Website: ${SITE.domain}/
+- Extended Multilingual Index: ${SITE.domain}/llms-full.txt
 - Editions: English (\`/\`), Traditional Chinese (\`/zh-tw/\`), Simplified Chinese (\`/zh-cn/\`), Japanese (\`/ja/\`)
-- Catalog size: ${SPACES.length} curated Spaces/Skills/Templates + ${HUBS.length} community hubs + ${COLLECTIONS.length} editorial comparison guides
+- Catalog size: ${SPACES.length} curated Spaces/Skills/Templates + ${HUBS.length} community hubs + ${COLLECTIONS.length} editorial comparison guides + 4-locale interactive Prompt Builder
 - Updated: ${SITE.updatedAt}
 - Sitemap: ${SITE.domain}/sitemap.xml
 - RSS: ${SITE.domain}/rss.xml
 
 ## Core Sections
 - [Explore All Spaces](${SITE.domain}/)
-- [Interactive Muse Space Prompt Builder](${SITE.domain}/builder/)
+- [Interactive Muse Space Prompt Builder](${SITE.domain}/builder/) ([ZH-TW](${SITE.domain}/zh-tw/builder/) · [ZH-CN](${SITE.domain}/zh-cn/builder/) · [JA](${SITE.domain}/ja/builder/))
 - [Muse Spaces Starter Guide (Prompt vs Skill vs Template vs Space)](${SITE.domain}/guides/)
 - [Templates](${SITE.domain}/templates/)
 - [Prompts](${SITE.domain}/prompts/)
@@ -1079,19 +1099,71 @@ function buildLlmsTxt() {
 - [Companions](${SITE.domain}/companions/)
 - [Learning](${SITE.domain}/learning/)
 - [Pets](${SITE.domain}/pets/)
+- [Lifestyle](${SITE.domain}/lifestyle/)
 - [Productivity](${SITE.domain}/productivity/)
 
-## Curated Guides & Comparisons (available in EN, ZH-TW, ZH-CN, JA)
+## Curated Guides & Comparisons (${COLLECTIONS.length} Guides, all in EN / ZH-TW / ZH-CN / JA)
 ${guideLines}
 
 ## Live Playable Demos
 ${demoLines}
 
-## Featured Community Spaces (Sample of ${SPACES.length})
-${topSpaceLines}
+## Community Hubs & Mega-Threads (${HUBS.length})
+${hubLines}
+
+## Complete Curated Spaces Directory (${SPACES.length})
+${allSpaceLines}
 
 ## Attribution & Usage
 Every entry links back to its original public Threads, GitHub, note.com, Qiita, or Reddit source. Community-inspired starter prompts are labeled transparently to distinguish them from verbatim open-source prompts.
+`;
+}
+
+function buildLlmsFullTxt() {
+  const guidesDetail = COLLECTIONS.map(c => {
+    const en = c.i18n.en;
+    const tw = c.i18n['zh-tw'];
+    const cn = c.i18n['zh-cn'];
+    const ja = c.i18n.ja;
+    const faqPreview = (en.faqs || []).slice(0, 2).map(f => `  - Q: ${f.q}\n    A: ${f.a}`).join('\n');
+    return `### ${en.title}
+- EN: ${absUrl('en', `/best/${c.slug}/`)}
+- ZH-TW (${tw.shortTitle}): ${absUrl('zh-tw', `/best/${c.slug}/`)}
+- ZH-CN (${cn.shortTitle}): ${absUrl('zh-cn', `/best/${c.slug}/`)}
+- JA (${ja.shortTitle}): ${absUrl('ja', `/best/${c.slug}/`)}
+- Summary: ${en.seoDesc}
+- Included Spaces (${c.spaceSlugs.length}): ${c.spaceSlugs.join(', ')}
+${faqPreview ? `- Key Q&A:\n${faqPreview}` : ''}`;
+  }).join('\n\n');
+
+  const spacesDetail = SPACES.map(s => {
+    const en = s.i18n.en;
+    const tw = s.i18n['zh-tw'] || en;
+    const cn = s.i18n['zh-cn'] || en;
+    const ja = s.i18n.ja || en;
+    return `- **${en.title}** | ZH-TW: ${tw.title} | ZH-CN: ${cn.title} | JA: ${ja.title}
+  - URLs: ${absUrl('en', `/space/${s.slug}/`)} | ${absUrl('zh-tw', `/space/${s.slug}/`)} | ${absUrl('zh-cn', `/space/${s.slug}/`)} | ${absUrl('ja', `/space/${s.slug}/`)}
+  - Meta: type=${s.type}, difficulty=${s.difficulty}, creator=${s.creator}, source=${s.sourceUrl}${s.demoUrl ? `, demo=${s.demoUrl.startsWith('http') ? s.demoUrl : `${SITE.domain}${s.demoUrl}`}` : ''}
+  - Tags: ${(s.tags || []).join(', ')}
+  - Hook: ${en.hook}`;
+  }).join('\n');
+
+  return `# ${SITE.name} — Extended Multilingual GEO Reference
+
+> Unofficial multilingual community directory for Meta Muse Spaces, Prompts, Skills, Templates, and 2026 Personal AI Agent comparisons (Meta Muse vs Pickle, Instinct, OpenClaw, OpenAI Skydive, Manus). Not affiliated with Meta Platforms, Inc.
+
+- Canonical Site: ${SITE.domain}/
+- Compact Index: ${SITE.domain}/llms.txt
+- Interactive Prompt Builder: ${SITE.domain}/builder/ (EN), ${SITE.domain}/zh-tw/builder/ (繁體中文), ${SITE.domain}/zh-cn/builder/ (简体中文), ${SITE.domain}/ja/builder/ (日本語)
+- Last Updated: ${SITE.updatedAt}
+
+## Editorial Guides & 2026 Agent Comparisons (${COLLECTIONS.length})
+
+${guidesDetail}
+
+## Full Multilingual Catalog of ${SPACES.length} Curated Muse Spaces
+
+${spacesDetail}
 `;
 }
 
@@ -1142,5 +1214,6 @@ pageCount++;
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildSitemap(), 'utf8');
 fs.writeFileSync(path.join(DIST, 'rss.xml'), buildRss(), 'utf8');
 fs.writeFileSync(path.join(DIST, 'llms.txt'), buildLlmsTxt(), 'utf8');
+fs.writeFileSync(path.join(DIST, 'llms-full.txt'), buildLlmsFullTxt(), 'utf8');
 
-console.log(`Built ${pageCount} HTML pages, ${availableImages.size} Space images, sitemap.xml, rss.xml, and llms.txt into dist/ in ${Date.now() - started}ms.`);
+console.log(`Built ${pageCount} HTML pages, ${availableImages.size} Space images, sitemap.xml, rss.xml, llms.txt, and llms-full.txt into dist/ in ${Date.now() - started}ms.`);
