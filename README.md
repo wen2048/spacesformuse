@@ -13,7 +13,7 @@ An unofficial, zero-dependency, multilingual community gallery to **discover, co
 ## Features
 
 - **Pinterest-style Masonry Gallery**: Responsive multi-column waterfall wall with instant search (`/`), 13 categories, artifact filters (`Space`, `Skill`, `Prompt`, `Template`), sorting, light/dark themes, and private browser bookmarks (`localStorage` + JSON export).
-- **4 Localized SEO Editions**: English (`/`), 繁體中文 (`/zh-tw/`), 简体中文 (`/zh-cn/`), and 日本語 (`/ja/`) with `hreflang`, `canonical`, `sitemap.xml`, `rss.xml`, OpenGraph (`1200×630` banner), and Schema.org `JSON-LD` (`WebSite`, `CollectionPage`, `CreativeWork`, `ItemList`, `FAQPage`, `BreadcrumbList`).
+- **4 Localized SEO Editions**: English (`/`), 繁體中文 (`/zh-tw/`), 简体中文 (`/zh-cn/`), and 日本語 (`/ja/`) with `hreflang`, `canonical`, `sitemap.xml`, `rss.xml`, `llms.txt`, OpenGraph (`1200×630` banner), and Schema.org `JSON-LD` (`WebSite`, `CollectionPage`, `CreativeWork`, `ItemList`, `FAQPage`, `BreadcrumbList`).
 - **Editorial Comparison Guides**:
   - [Best Korean Learning Muse Spaces](https://spacesformuse.com/best/korean-learning-spaces/)
   - [Best AI Companion & Voice-Call Spaces](https://spacesformuse.com/best/ai-companion-voice-spaces/)

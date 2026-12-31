@@ -334,4 +334,62 @@ export const SPACE_FAQS = {
       { q: '自分の好きなキャラに変更できますか？', a: 'スタータープロンプトを Meta Muse にコピーして、マスコットや配色を自由に書き換えられます。' },
     ],
   },
+  'virtual-ai-company': {
+    en: [
+      { q: 'Do I really need to create 139 agents all at once?', a: 'No — start with 5–8 core roles (CEO, Designer, Research, Ops, Finance) with employee ID cards and a company intranet board, then expand departments whenever you want.' },
+      { q: 'What makes a Virtual AI Company Space feel authentic?', a: 'Consistent visual ID badges, an org-chart directory, weekly department standup logs, and playful team photos or company event banners.' },
+      { q: 'Can this be used for real solo-founder work?', a: 'Yes! Assigning distinct roles and system instructions to different tabs (e.g., Content Lead, QA Reviewer, Analyst) helps structure solo workflows cleanly.' },
+    ],
+    'zh-tw': [
+      { q: '一定要一次生出 139 個員工嗎？', a: '不用！建議先從 5～8 位核心角色（設計、研究、營運、財務、客服）搭配工牌與公司內網頁面開始，之後想擴編再慢慢加部門。' },
+      { q: '怎麼做才會有「真實虛擬公司」的代入感？', a: '統一風格的員工證、組織架構圖、部門週報看板，再加上員工生活照與虛擬團建公告牆，沉浸感馬上拉滿。' },
+      { q: '一人公司或創作者真的能拿來辦公嗎？', a: '可以！把不同角色分工成獨立分頁（選題編輯、文案校對、數據復盤），很適合當個人工作總部。' },
+    ],
+    'zh-cn': [
+      { q: '必须一口气建 139 个 AI 员工吗？', a: '完全不必！先从 5–8 个核心岗位（设计、调研、运营、财务、客服）配上工牌和公司内网起步，按需慢慢扩编更稳。' },
+      { q: '怎么让“虚拟 AI 公司”更有代入感？', a: '给角色统一设计工牌、组织架构、部门周报与团建公告板，视觉上瞬间像一家真实运转的迷你工作室。' },
+      { q: '独立开发者或一人公司真能拿来用吗？', a: '能！把不同岗位拆分到对应职责模块，正好可以管理日常内容、调研与任务复盘。' },
+    ],
+    ja: [
+      { q: '最初から139人全員を作る必要がありますか？', a: 'いいえ。まずはデザイン・リサーチ・広報・経理など5〜8人のコアチームと社員証・社内ポータルから始め、少しずつ増やすのがおすすめです。' },
+      { q: '本物の会社っぽく見せるコツは？', a: '統一デザインの社員証、部署一覧、週次レポートボード、社内イベント告知パネルを組み合わせると一気に世界観が出ます。' },
+      { q: '一人法人や個人作業にも使えますか？', a: 'はい。役割ごとにタブや担当プロンプトを分けておくと、個人ワークスペースとしても整理しやすくなります。' },
+    ],
+  },
+  'y2k-travel-dashboard': {
+    en: [
+      { q: 'Can I adapt this Y2K Travel Arcade for any city besides Busan?', a: 'Yes — swap the dates, city, weather location, and 5 day levels in the starter prompt for Tokyo, Seoul, Taipei, Paris, or a weekend road trip.' },
+      { q: 'Can friends edit the same travel dashboard together?', a: 'With Meta’s December 2026 Shared Spaces feature, you can invite travel buddies to collaborate on one itinerary Space instead of passing screenshots around.' },
+    ],
+    'zh-tw': [
+      { q: '可以把釜山改成東京、首爾或歐洲行程嗎？', a: '完全可以！只要把起始指令裡的日期、城市與 5 天關卡換成你的目的地與景點清單即可。' },
+      { q: '可以跟同行旅伴一起編輯這份旅遊儀表板嗎？', a: '搭配 Meta 2026/12 新推出的 Shared Spaces 共享空間功能，就能直接邀請旅伴共同維護同一份行程與預算！' },
+    ],
+    'zh-cn': [
+      { q: '可以把釜山换成东京、首尔或国内游吗？', a: '完全可以！直接替换起始指令里的天数、城市和关卡景点即可生成专属攻略仪。' },
+      { q: '能和同行朋友一起维护这份行程吗？', a: '配合 Meta 2026 年 12 月推出的 Shared Spaces 共享空间功能，可以直接邀请旅伴共同编辑日程和预算。' },
+    ],
+    ja: [
+      { q: '釜山以外の旅行先にも流用できますか？', a: 'はい。プロンプト内の都市名・日程・ステージ数を東京・ソウル・欧州などに書き換えるだけで流用できます。' },
+      { q: '同行メンバーと共同編集できますか？', a: '2026年12月発表の Shared Spaces（共有スペース）機能を使えば、グループ旅行のしおりを一緒に管理できます。' },
+    ],
+  },
+  'junior-high-vocab-2000': {
+    en: [
+      { q: 'Can I test the real Junior High 2000 Vocab site without a Muse account?', a: 'Yes — click “Try Live Demo” to open the creator’s published muse.ai web copy directly in your browser. All quiz history stays locally in your browser.' },
+      { q: 'How do I replace the 2,000 words with my own textbook PDF?', a: 'Copy the creator’s verbatim prompt on this page, attach or link your own PDF study sheet, and adjust the daily word target (e.g., 10 or 20 words/day).' },
+    ],
+    'zh-tw': [
+      { q: '沒有 Muse 帳號也能直接用「國中單字王 2000」嗎？', a: '可以！直接點本頁的「立即線上試玩」就能開啟原作者公開的 muse.ai 網頁，測驗進度與錯題本會自動存在你自己的瀏覽器。' },
+      { q: '怎麼換成我自己的 PDF 講義或考卷？', a: '複製本頁公開的原作者完整指令，把第一句教材連結換成你的 PDF 檔案即可生成專屬複習站。' },
+    ],
+    'zh-cn': [
+      { q: '没有 Muse 账号也能直接体验这个单词网站吗？', a: '可以！点击“立即在线试玩”直达原作者公开的 muse.ai 网页，进度与错题记录保存在各自浏览器本地。' },
+      { q: '如何换成自己的四六级／雅思 PDF 词表？', a: '直接复制本页原作者公开的完整指令，将教材文件链接替换为你自己的 PDF 即可。' },
+    ],
+    ja: [
+      { q: 'Muse アカウントなしでも試せますか？', a: 'はい。「ライブデモを試す」から作者公開の muse.ai ページをそのまま開け、学習記録はブラウザに保存されます。' },
+      { q: '自分の PDF 教材に差し替える方法は？', a: 'このページの原文プロンプトをコピーし、教材リンク部分を自分の PDF に差し替えて Muse に渡すだけです。' },
+    ],
+  },
 };

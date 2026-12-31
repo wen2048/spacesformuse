@@ -70,7 +70,7 @@ for (const file of htmlFiles) {
   }
 }
 
-for (const req of ['sitemap.xml', 'rss.xml', 'robots.txt', '_headers', '_redirects', '404.html', 'favicon.svg', 'manifest.webmanifest']) {
+for (const req of ['sitemap.xml', 'rss.xml', 'llms.txt', 'robots.txt', '_headers', '_redirects', '404.html', 'favicon.svg', 'manifest.webmanifest']) {
   if (!fs.existsSync(path.join(DIST, req))) errors.push(`Missing required file: ${req}`);
 }
 

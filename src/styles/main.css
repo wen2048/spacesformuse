@@ -814,9 +814,23 @@ code, pre {
 }
 
 .pin-card:hover .pin-hover-cta,
-.pin-card:focus-within .pin-hover-cta {
+.pin-card:focus-within .pin-hover-cta,
+.pin-hover-cta:has([data-track-event="demo_click"]) {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pin-hover-cta {
+    opacity: 1;
+    transform: none;
+    bottom: 8px;
+    right: 8px;
+  }
+  .quick-copy-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
 }
 
 .quick-copy-btn {

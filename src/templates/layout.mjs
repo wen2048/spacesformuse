@@ -202,7 +202,7 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/best/muse-room-spaces/'))}">${esc(t.collectionsNav?.rooms || 'Character Rooms')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/submit/'))}">${esc(t.nav.submit)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/about/'))}">${esc(t.nav.about)}</a></li>
-            <li><a href="/sitemap.xml">Sitemap</a> · <a href="/rss.xml">RSS</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a> · <a href="/rss.xml">RSS</a> · <a href="/llms.txt">llms.txt</a></li>
           </ul>
         </div>
         <div class="footer-col">

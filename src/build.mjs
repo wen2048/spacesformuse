@@ -1049,6 +1049,48 @@ ${items}
 `;
 }
 
+function buildLlmsTxt() {
+  const guideLines = COLLECTIONS.map(c => `- [${c.i18n.en.shortTitle}](${absUrl('en', `/best/${c.slug}/`)}): ${c.i18n.en.seoDesc}`).join('\n');
+  const demoLines = SPACES.filter(s => s.demoUrl).map(s => `- [${s.i18n.en.title}](${absUrl('en', `/space/${s.slug}/`)}) — Demo: ${s.demoUrl.startsWith('http') ? s.demoUrl : `${SITE.domain}${s.demoUrl}`}`).join('\n');
+  const topSpaceLines = SPACES.slice(0, 20).map(s => `- [${s.i18n.en.title}](${absUrl('en', `/space/${s.slug}/`)}) (${s.type}, by ${s.creator}): ${s.i18n.en.hook}`).join('\n');
+
+  return `# ${SITE.name}
+
+> Unofficial multilingual community gallery and replicable prompt/template/Skill directory for Meta Muse Spaces. Not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc.
+
+- Website: ${SITE.domain}/
+- Editions: English (\`/\`), Traditional Chinese (\`/zh-tw/\`), Simplified Chinese (\`/zh-cn/\`), Japanese (\`/ja/\`)
+- Catalog size: ${SPACES.length} curated Spaces/Skills/Templates + ${HUBS.length} community hubs + ${COLLECTIONS.length} editorial comparison guides
+- Updated: ${SITE.updatedAt}
+- Sitemap: ${SITE.domain}/sitemap.xml
+- RSS: ${SITE.domain}/rss.xml
+
+## Core Sections
+- [Explore All Spaces](${SITE.domain}/)
+- [Muse Spaces Starter Guide (Prompt vs Skill vs Template vs Space)](${SITE.domain}/guides/)
+- [Templates](${SITE.domain}/templates/)
+- [Prompts](${SITE.domain}/prompts/)
+- [Skills](${SITE.domain}/skills/)
+- [Games](${SITE.domain}/games/)
+- [Companions](${SITE.domain}/companions/)
+- [Learning](${SITE.domain}/learning/)
+- [Pets](${SITE.domain}/pets/)
+- [Productivity](${SITE.domain}/productivity/)
+
+## Curated Guides & Comparisons (available in EN, ZH-TW, ZH-CN, JA)
+${guideLines}
+
+## Live Playable Demos
+${demoLines}
+
+## Featured Community Spaces (Sample of ${SPACES.length})
+${topSpaceLines}
+
+## Attribution & Usage
+Every entry links back to its original public Threads, GitHub, note.com, Qiita, or Reddit source. Community-inspired starter prompts are labeled transparently to distinguish them from verbatim open-source prompts.
+`;
+}
+
 // ---------- Run Build ----------
 const started = Date.now();
 fs.rmSync(DIST, { recursive: true, force: true });
@@ -1094,5 +1136,6 @@ pageCount++;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildSitemap(), 'utf8');
 fs.writeFileSync(path.join(DIST, 'rss.xml'), buildRss(), 'utf8');
+fs.writeFileSync(path.join(DIST, 'llms.txt'), buildLlmsTxt(), 'utf8');
 
-console.log(`Built ${pageCount} HTML pages, ${availableImages.size} Space images, sitemap.xml, and rss.xml into dist/ in ${Date.now() - started}ms.`);
+console.log(`Built ${pageCount} HTML pages, ${availableImages.size} Space images, sitemap.xml, rss.xml, and llms.txt into dist/ in ${Date.now() - started}ms.`);
