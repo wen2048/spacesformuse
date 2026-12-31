@@ -186,6 +186,9 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/prompts/'))}">${esc(t.nav.prompts)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/skills/'))}">${esc(t.nav.skills)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-personal-agents/'))}">${esc(t.collectionsNav?.vsAgents || 'Muse vs Personal Agents')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-pickle/'))}">${esc(t.collectionsNav?.vsPickle || 'Meta Muse vs Pickle')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-instinct/'))}">${esc(t.collectionsNav?.vsInstinct || 'Meta Muse vs Instinct')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/muse-safety-permissions-copyright/'))}">${esc(t.collectionsNav?.safety || 'Safety & Copyright')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/muse-line-workflows/'))}">${esc(t.collectionsNav?.line || 'LINE Workflows')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/muse-widget-home-screen/'))}">${esc(t.collectionsNav?.widget || 'Widgets & Home Screen')}</a></li>
