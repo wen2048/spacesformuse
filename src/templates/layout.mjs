@@ -128,6 +128,7 @@ export function renderLayout({
         <a class="nav-link${activeNav === 'templates' ? ' is-active' : ''}" href="${esc(localeUrl(localeCode, '/templates/'))}">${esc(t.nav.templates)}</a>
         <a class="nav-link${activeNav === 'prompts' ? ' is-active' : ''}" href="${esc(localeUrl(localeCode, '/prompts/'))}">${esc(t.nav.prompts)}</a>
         <a class="nav-link${activeNav === 'skills' ? ' is-active' : ''}" href="${esc(localeUrl(localeCode, '/skills/'))}">${esc(t.nav.skills)}</a>
+        <a class="nav-link${activeNav === 'builder' ? ' is-active' : ''}" href="${esc(localeUrl(localeCode, '/builder/'))}">🪄 ${esc(t.nav.builder || 'Builder')}</a>
         <a class="nav-link${activeNav === 'guides' ? ' is-active' : ''}" href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a>
       </nav>
 
@@ -185,6 +186,7 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/templates/'))}">${esc(t.nav.templates)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/prompts/'))}">${esc(t.nav.prompts)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/skills/'))}">${esc(t.nav.skills)}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/builder/'))}">🪄 ${esc(t.nav.builder || 'Builder')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-personal-agents/'))}">${esc(t.collectionsNav?.vsAgents || 'Muse vs Personal Agents')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-pickle/'))}">${esc(t.collectionsNav?.vsPickle || 'Meta Muse vs Pickle')}</a></li>

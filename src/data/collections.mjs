@@ -103,8 +103,8 @@ export const COLLECTIONS = [
     slug: 'ai-companion-voice-spaces',
     emoji: '💕',
     accent: '#564AA8',
-    date: '2026-12-24',
-    spaceSlugs: ['muse-talk', 'character-voice-window', 'ai-mini-phone', 'anime-workboard', 'interactive-muse-buddy'],
+    date: '2026-12-31',
+    spaceSlugs: ['muse-talk', 'muse-companion-41cards', 'genga-muse-room', 'character-voice-window', 'ai-mini-phone', 'anime-workboard', 'interactive-muse-buddy'],
     i18n: {
       en: {
         shortTitle: 'AI Companions & Voice Spaces',
@@ -297,8 +297,8 @@ export const COLLECTIONS = [
     slug: 'muse-hakoniwa-spaces',
     emoji: '🏝️',
     accent: '#2D6A54',
-    date: '2026-12-28',
-    spaceSlugs: ['island-sandbox-world', 'zootopia-ui-muse', 'exam-english-magic-academy', 'cloud-cat-care', 'virtual-ai-company', 'open-world-racing', 'retro-three-kingdoms', 'sokoban-99', 'walking-virtual-pet', 'pink-muse-cat-nest', 'mina-room-muse-space'],
+    date: '2026-12-31',
+    spaceSlugs: ['island-sandbox-world', 'muse-3d-bedroom', 'mecha-panda-office', 'glass-tower-ai-team', 'zootopia-ui-muse', 'exam-english-magic-academy', 'cloud-cat-care', 'virtual-ai-company', 'open-world-racing', 'retro-three-kingdoms', 'sokoban-99', 'walking-virtual-pet', 'pink-muse-cat-nest', 'mina-room-muse-space'],
     i18n: {
       en: {
         shortTitle: 'Hakoniwa & 3D Sandbox Worlds',
@@ -406,8 +406,8 @@ export const COLLECTIONS = [
     slug: 'muse-room-spaces',
     emoji: '🛋️',
     accent: '#C85A82',
-    date: '2026-12-28',
-    spaceSlugs: ['mina-room-muse-space', 'cloud-cat-care', 'pink-muse-cat-nest', 'character-voice-window', 'anime-workboard', 'interactive-muse-buddy', 'simulator-hub-in-phone'],
+    date: '2026-12-31',
+    spaceSlugs: ['muse-3d-bedroom', 'genga-muse-room', 'mina-room-muse-space', 'cloud-cat-care', 'pink-muse-cat-nest', 'character-voice-window', 'anime-workboard', 'interactive-muse-buddy', 'simulator-hub-in-phone'],
     i18n: {
       en: {
         shortTitle: 'Muse Rooms & Cozy Desks',
@@ -717,8 +717,8 @@ export const COLLECTIONS = [
     slug: 'muse-productivity-spaces',
     emoji: '💼',
     accent: '#2D6A54',
-    date: '2026-12-28',
-    spaceSlugs: ['anime-workboard', 'garmin-coros-run-coach', 'livestream-notes-agent', 'doujin-sales-manager', 'yt-dlp-space', 'ffmpeg-space', 'badminton-line-bot', 'social-comment-assistant', 'apartment-hunter', 'custom-expense-tracker', 'muse-two-spaces'],
+    date: '2026-12-31',
+    spaceSlugs: ['onedesk-virtual-os', 'business-card-wallet', 'mecha-panda-office', 'glass-tower-ai-team', 'anime-workboard', 'garmin-coros-run-coach', 'livestream-notes-agent', 'doujin-sales-manager', 'yt-dlp-space', 'ffmpeg-space', 'badminton-line-bot', 'social-comment-assistant', 'apartment-hunter', 'custom-expense-tracker', 'muse-two-spaces'],
     i18n: {
       en: {
         shortTitle: 'Productivity & Tools',
@@ -830,8 +830,8 @@ export const COLLECTIONS = [
     slug: 'muse-study-apps',
     emoji: '📚',
     accent: '#564AA8',
-    date: '2026-12-28',
-    spaceSlugs: ['junior-high-vocab-2000', 'exam-english-magic-academy', 'hangul-spark-quiz', 'bunny-vocab-pet', 'social-curve-lang-app', 'korean-thai-classroom', 'cute-finals-review', 'picture-book-pigeons-game'],
+    date: '2026-12-31',
+    spaceSlugs: ['english-3d-school', 'junior-high-vocab-2000', 'exam-english-magic-academy', 'hangul-spark-quiz', 'bunny-vocab-pet', 'social-curve-lang-app', 'korean-thai-classroom', 'cute-finals-review', 'picture-book-pigeons-game'],
     i18n: {
       en: {
         shortTitle: 'Study & Exam-Prep Apps',

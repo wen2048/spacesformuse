@@ -11,6 +11,7 @@ import { COLLECTIONS } from './data/collections.mjs';
 import { SPACE_FAQS } from './data/faqs.mjs';
 import { renderLayout, esc, localeUrl, absUrl } from './templates/layout.mjs';
 import { renderPinCard, renderFilterBar } from './templates/components.mjs';
+import { buildBuilderPage } from './templates/builder-page.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -237,6 +238,7 @@ function buildHomePage(localeCode, availableImages) {
         <div class="hero-row">
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#gallery">${esc(t.heroCtaPrimary)}</a>
+            <a class="btn btn-secondary" href="${esc(localeUrl(localeCode, '/builder/'))}">🪄 ${esc(t.nav.builder || 'Builder')}</a>
             <a class="btn btn-secondary" href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.heroCtaSecondary)}</a>
             <a class="btn btn-ghost" href="${esc(localeUrl(localeCode, '/submit/'))}">${esc(t.heroCtaSubmit)} →</a>
           </div>
@@ -992,6 +994,7 @@ function buildSitemap() {
     '/',
     ...CATEGORY_PAGES.map(k => `/${k}/`),
     ...COLLECTIONS.map(c => `/best/${c.slug}/`),
+    '/builder/',
     '/guides/',
     '/submit/',
     '/about/',
@@ -1000,7 +1003,7 @@ function buildSitemap() {
 
   const entries = [];
   for (const sub of subpaths) {
-    const priority = sub === '/' ? '1.0' : sub.startsWith('/space/') ? '0.8' : '0.7';
+    const priority = sub === '/' ? '1.0' : sub === '/builder/' ? '0.9' : sub.startsWith('/space/') ? '0.8' : '0.7';
     for (const code of LOCALE_ORDER) {
       const loc = absUrl(code, sub);
       const alternates = LOCALE_ORDER.map(alt =>
@@ -1067,6 +1070,7 @@ function buildLlmsTxt() {
 
 ## Core Sections
 - [Explore All Spaces](${SITE.domain}/)
+- [Interactive Muse Space Prompt Builder](${SITE.domain}/builder/)
 - [Muse Spaces Starter Guide (Prompt vs Skill vs Template vs Space)](${SITE.domain}/guides/)
 - [Templates](${SITE.domain}/templates/)
 - [Prompts](${SITE.domain}/prompts/)
@@ -1124,11 +1128,12 @@ for (const code of LOCALE_ORDER) {
     pageCount++;
   }
 
+  writePage(`${p}/builder/`, buildBuilderPage(code));
   writePage(`${p}/guides/`, buildGuidesPage(code));
   writePage(`${p}/submit/`, buildSubmitPage(code));
   writePage(`${p}/favorites/`, buildFavoritesPage(code, availableImages));
   writePage(`${p}/about/`, buildAboutPage(code));
-  pageCount += 4;
+  pageCount += 5;
 }
 
 writePage('404.html', buildNotFoundPage());

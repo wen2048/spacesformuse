@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FCE7EE"/><stop offset="100%" stop-color="#ECE7FA"/></linearGradient>
+    <filter id="s" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#8B3A5E" flood-opacity="0.16"/></filter>
+  </defs>
+  <rect width="720" height="720" fill="url(#bg)"/>
+  <g filter="url(#s)">
+    <rect x="82" y="96" width="248" height="330" rx="30" fill="#FFFFFF" transform="rotate(-6 206 261)"/>
+    <circle cx="206" cy="212" r="56" fill="#F8C6D6" transform="rotate(-6 206 261)"/>
+    <rect x="132" y="294" width="148" height="18" rx="9" fill="#B76E79" opacity="0.8" transform="rotate(-6 206 261)"/>
+    <rect x="150" y="324" width="112" height="14" rx="7" fill="#E3D5DC" transform="rotate(-6 206 261)"/>
+    <rect x="242" y="108" width="268" height="356" rx="32" fill="#FFFDF9"/>
+    <circle cx="376" cy="226" r="64" fill="#D5C8F5"/>
+    <circle cx="354" cy="220" r="8" fill="#2A2038"/><circle cx="398" cy="220" r="8" fill="#2A2038"/>
+    <path d="M364 240 q12 10 24 0" fill="none" stroke="#2A2038" stroke-width="5" stroke-linecap="round"/>
+    <rect x="292" y="318" width="168" height="20" rx="10" fill="#564AA8" opacity="0.85"/>
+    <rect x="314" y="352" width="124" height="14" rx="7" fill="#DDD6EB"/>
+    <rect x="406" y="148" width="232" height="310" rx="30" fill="#FFFFFF" transform="rotate(7 522 303)"/>
+    <circle cx="522" cy="250" r="50" fill="#FCE2C2" transform="rotate(7 522 303)"/>
+    <rect x="456" y="322" width="132" height="18" rx="9" fill="#E25437" opacity="0.78" transform="rotate(7 522 303)"/>
+    <rect x="112" y="514" width="496" height="106" rx="30" fill="#231D29"/>
+    <circle cx="176" cy="567" r="24" fill="#E87A9F"/>
+    <polygon points="169,555 169,579 190,567" fill="#FFF"/>
+    <rect x="224" y="553" width="14" height="28" rx="7" fill="#F8C6D6"/>
+    <rect x="250" y="542" width="14" height="50" rx="7" fill="#E87A9F"/>
+    <rect x="276" y="550" width="14" height="34" rx="7" fill="#C7B6F5"/>
+    <rect x="302" y="538" width="14" height="58" rx="7" fill="#E87A9F"/>
+    <rect x="328" y="554" width="14" height="26" rx="7" fill="#F8C6D6"/>
+    <text x="478" y="575" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#FFF">41 Cards · 12 Voices</text>
+  </g>
+</svg>

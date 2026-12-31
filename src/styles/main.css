@@ -1380,6 +1380,59 @@ code, pre {
   gap: 16px;
 }
 
+/* ---------- Prompt Builder ---------- */
+.builder-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 28px 20px 56px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .builder-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  }
+  .builder-sticky {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.builder-group h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.builder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.builder-chip {
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong, var(--line));
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.builder-chip:hover {
+  border-color: var(--accent);
+}
+
+.builder-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
 @media (min-width: 640px) {
   .form-grid.two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
