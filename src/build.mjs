@@ -73,6 +73,91 @@ function renderCollectionsStrip(localeCode) {
   </section>`;
 }
 
+function renderTokenCalcWidget(localeCode) {
+  const c = {
+    en: {
+      title: '🧮 Interactive 1B Token & Plan Estimator',
+      sub: 'Slide or pick a preset to estimate how long 1 billion (1B) bonus tokens last and which Meta Muse plan fits your pace.',
+      presets: [['light', '☕ Light Chat'], ['builder', '✨ Space Builder'], ['heavy', '🚀 Daily Creator'], ['power_agent', '⚡ Power Agent']],
+      s1: 'Daily chat turns / quick tasks',
+      s2: 'Weekly Space builds & major edits',
+      s3: 'Weekly Computer Use / background / voice sessions',
+      r1: 'Est. weekly burn',
+      r2: '1B bonus pool lasts',
+      r3: 'Recommended plan',
+      disclaimer: 'Planning-range estimate calibrated to Meta’s official Power (500M/wk) & Maximum (3B/wk) quotas; actual burn varies by thread length, images, and VM run time.',
+    },
+    'zh-tw': {
+      title: '🧮 互動式「10 億 Token 用量 & 方案」估算器',
+      sub: '點選情境或拖動滑桿，即時估算 10 億永不過期額度大約能撐幾天，以及該停在免費版、Power 或 Maximum。',
+      presets: [['light', '☕ 輕度日常'], ['builder', '✨ 空間玩家'], ['heavy', '🚀 高頻創作'], ['power_agent', '⚡ 重度代理']],
+      s1: '每日對話與日常小任務次數',
+      s2: '每週新建／大改 Muse 空間次數',
+      s3: '每週桌面操控／背景長任務／語音次數',
+      r1: '預估每週消耗',
+      r2: '10 億額度約可用',
+      r3: '建議方案',
+      disclaimer: '此為依官方 Power（週 5 億）與 Maximum（週 30 億）基準推算的規劃參考區間；實際消耗會因對話長度、附圖與虛擬機執行時間而浮動。',
+    },
+    'zh-cn': {
+      title: '🧮 交互式「10 亿 Token 续航 & 方案」估算器',
+      sub: '点击场景预设或拖动滑块，实时估算 10 亿永不过期额度大约能撑几天，以及最划算的方案档位。',
+      presets: [['light', '☕ 轻度日常'], ['builder', '✨ 空间玩家'], ['heavy', '🚀 高频创作'], ['power_agent', '⚡ 重度代理']],
+      s1: '每日聊天与日常轻任务次数',
+      s2: '每周新建／大改 Muse 空间次数',
+      s3: '每周桌面操控／后台长任务／语音次数',
+      r1: '预估每周消耗',
+      r2: '10 亿额度约可用',
+      r3: '推荐方案',
+      disclaimer: '以上为对照官方 Power（周 5 亿）与 Maximum（周 30 亿）额度设计的参考区间；实际消耗取决于上下文长度、图片附件及虚拟机时长。',
+    },
+    ja: {
+      title: '🧮 10億トークン消費＆おすすめプラン計算機',
+      sub: 'プリセット選択またはスライダー調整で、10億トークンの持ち具合と最適プラン（Free／Power／Maximum）を即試算できます。',
+      presets: [['light', '☕ ライト利用'], ['builder', '✨ スペース制作'], ['heavy', '🚀 ヘビー制作'], ['power_agent', '⚡ PC操作多用']],
+      s1: '1日のチャット・軽い相談回数',
+      s2: '週あたりのスペース新規作成・大幅改修',
+      s3: '週あたりの PC 操作・バックグラウンド・音声実行',
+      r1: '週あたりの消費目安',
+      r2: '10億トークンの目安',
+      r3: 'おすすめプラン',
+      disclaimer: '公式の Power（週5億）・Maximum（週30億）を基準にした計画目安です。実際の消費量は会話の長さ・画像添付・VM 稼働時間によって変動します。',
+    },
+  }[localeCode] || {};
+
+  return `<section class="build-box section-block" data-token-calc data-locale="${esc(localeCode)}" aria-label="${esc(c.title)}">
+    <div class="build-box-head">
+      <h2 style="margin:0;font-size:20px;">${esc(c.title)}</h2>
+    </div>
+    <p class="prompt-note" style="margin-bottom:14px;">${esc(c.sub)}</p>
+    <div class="builder-chips" style="margin-bottom:18px;">
+      ${c.presets.map(([k, lbl], idx) => `<button type="button" class="builder-chip${idx === 1 ? ' is-active' : ''}" data-tc-preset="${esc(k)}">${esc(lbl)}</button>`).join('')}
+    </div>
+    <div class="token-calc-sliders">
+      <label class="tc-slider-row">
+        <span>${esc(c.s1)}: <strong data-tc-chat-val>20</strong></span>
+        <input type="range" min="0" max="80" step="5" value="20" data-tc-chat>
+      </label>
+      <label class="tc-slider-row">
+        <span>${esc(c.s2)}: <strong data-tc-build-val>5</strong></span>
+        <input type="range" min="0" max="20" step="1" value="5" data-tc-build>
+      </label>
+      <label class="tc-slider-row">
+        <span>${esc(c.s3)}: <strong data-tc-agent-val>2</strong></span>
+        <input type="range" min="0" max="25" step="1" value="2" data-tc-agent>
+      </label>
+    </div>
+    <div class="token-calc-results">
+      <div class="tc-stat"><span>${esc(c.r1)}</span><strong data-tc-weekly>—</strong></div>
+      <div class="tc-stat"><span>${esc(c.r2)}</span><strong data-tc-duration>—</strong></div>
+      <div class="tc-stat"><span>${esc(c.r3)}</span><strong data-tc-plan>—</strong></div>
+    </div>
+    <p class="note-callout" data-tc-note style="margin-top:14px;"></p>
+    <p style="margin:10px 0 0;font-size:12px;color:var(--ink-muted);">${esc(c.disclaimer)}</p>
+    <script src="/assets/token-calc.js" defer></script>
+  </section>`;
+}
+
 function buildCollectionPage(localeCode, col, availableImages) {
   const t = LOCALES[localeCode];
   const tr = col.i18n[localeCode] || col.i18n.en;
@@ -140,6 +225,7 @@ function buildCollectionPage(localeCode, col, availableImages) {
           </table>
         </div>
       </section>
+      ${col.slug === 'muse-pricing-1b-tokens' ? renderTokenCalcWidget(localeCode) : ''}
 
       <section class="section-block">
         <div class="masonry" data-masonry-grid data-initial-cat="all">
@@ -247,6 +333,12 @@ function buildHomePage(localeCode, availableImages) {
             <span><strong>4</strong> ${esc(t.statLangs)}</span>
             <span><strong>100%</strong> ${esc(t.statFree)}</span>
           </div>
+        </div>
+        <div class="hero-quick-links" aria-label="Quick shortcuts">
+          <a class="pill pill-accent" href="/demos/bunny-vocab/" data-track-event="demo_click" data-track-slug="hero-quick-demo">▶ ${esc({ en: 'Try Live Demo (No Login)', 'zh-tw': '免登入即時試玩 Demo', 'zh-cn': '免登录在线试玩 Demo', ja: 'ログイン不要ライブデモ' }[localeCode])}</a>
+          <a class="pill pill-iris" href="${esc(localeUrl(localeCode, '/best/muse-pricing-1b-tokens/'))}">💰 ${esc(t.collectionsNav?.pricing || '1B Token Calculator')}</a>
+          <a class="pill pill-sage" href="${esc(localeUrl(localeCode, '/best/muse-windows-mac-chrome-guide/'))}">💻 ${esc(t.collectionsNav?.desktop || 'Windows / Mac / Chrome')}</a>
+          <a class="pill" href="${esc(localeUrl(localeCode, '/best/muse-room-spaces/'))}">🛋️ ${esc(t.collectionsNav?.rooms || 'Muse Rooms')}</a>
         </div>
       </div>
     </section>

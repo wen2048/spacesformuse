@@ -188,6 +188,8 @@ export function renderLayout({
             <li><a href="${esc(localeUrl(localeCode, '/skills/'))}">${esc(t.nav.skills)}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/builder/'))}">🪄 ${esc(t.nav.builder || 'Builder')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-pricing-1b-tokens/'))}">${esc(t.collectionsNav?.pricing || 'Pricing & 1B Tokens')}</a></li>
+            <li><a href="${esc(localeUrl(localeCode, '/best/muse-windows-mac-chrome-guide/'))}">${esc(t.collectionsNav?.desktop || 'Windows / Mac / Chrome')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-personal-agents/'))}">${esc(t.collectionsNav?.vsAgents || 'Muse vs Personal Agents')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-pickle/'))}">${esc(t.collectionsNav?.vsPickle || 'Meta Muse vs Pickle')}</a></li>
             <li><a href="${esc(localeUrl(localeCode, '/best/meta-muse-vs-instinct/'))}">${esc(t.collectionsNav?.vsInstinct || 'Meta Muse vs Instinct')}</a></li>
