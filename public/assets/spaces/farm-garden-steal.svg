@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" aria-label="Farm Garden Shared Muse Space">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DDF2FF"/>
+      <stop offset="55%" stop-color="#F6FBE8"/>
+      <stop offset="100%" stop-color="#E1F0C8"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B07B4E"/>
+      <stop offset="100%" stop-color="#8C5B34"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="540" fill="url(#sky)"/>
+  <!-- Rolling hills -->
+  <ellipse cx="140" cy="210" rx="260" ry="90" fill="#BFE09A"/>
+  <ellipse cx="580" cy="220" rx="280" ry="95" fill="#B2D88A"/>
+  <rect y="195" width="720" height="345" fill="#CFE8AA"/>
+
+  <!-- Top HUD -->
+  <rect x="28" y="24" width="248" height="44" rx="22" fill="#FFFDF8" stroke="#2D6A54" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="50" y="52" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1C1917">🌾 Farm Garden · Shared Space</text>
+  <rect x="520" y="24" width="172" height="44" rx="22" fill="#FFF6DC" stroke="#B9770E" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="546" y="52" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#925A08">🪙 1,280 · 🛡 Rose</text>
+
+  <!-- Barn & Chicken Coop -->
+  <g transform="translate(52, 98)">
+    <rect x="0" y="34" width="110" height="72" rx="10" fill="#E25437"/>
+    <polygon points="-10,38 55,-6 120,38" fill="#9B2D19"/>
+    <rect x="38" y="64" width="34" height="42" rx="4" fill="#FFFDF8"/>
+    <text x="14" y="25" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFF">🥛 4h Milk</text>
+    <text x="44" y="92" font-size="22">🐄</text>
+  </g>
+  <g transform="translate(548, 106)">
+    <rect x="0" y="28" width="116" height="68" rx="10" fill="#F4C97A" stroke="#9B6A1A" stroke-width="2"/>
+    <polygon points="-8,32 58,-4 124,32" fill="#C47C2B"/>
+    <text x="18" y="22" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFF">🥚 2h Eggs</text>
+    <text x="26" y="76" font-size="24">🐔</text>
+    <text x="66" y="76" font-size="22">🐣</text>
+  </g>
+
+  <!-- 12-Plot Farm Grid (3 cols x 4 rows) -->
+  <rect x="132" y="218" width="456" height="252" rx="22" fill="#8CC46A" stroke="#5A8F3D" stroke-width="3"/>
+  <g transform="translate(154, 236)">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="124" height="46" rx="10" fill="url(#soil)"/><text x="22" y="32" font-size="24">🥕 🥕 🥕</text>
+    <rect x="144" y="0" width="124" height="46" rx="10" fill="url(#soil)"/><text x="166" y="32" font-size="24">🥬 🥬 🥬</text>
+    <rect x="288" y="0" width="124" height="46" rx="10" fill="#7A3E48" stroke="#F8B4C4" stroke-width="2.5"/><text x="310" y="31" font-size="22">🌹 🛡50</text>
+    <!-- Row 2 -->
+    <rect x="0" y="56" width="124" height="46" rx="10" fill="url(#soil)"/><text x="22" y="88" font-size="24">🍅 🍅 🍅</text>
+    <rect x="144" y="56" width="124" height="46" rx="10" fill="url(#soil)"/><text x="166" y="88" font-size="24">🌽 🌽 🌽</text>
+    <rect x="288" y="56" width="124" height="46" rx="10" fill="url(#soil)"/><text x="310" y="88" font-size="24">🍓 🍓 🍓</text>
+    <!-- Row 3 -->
+    <rect x="0" y="112" width="124" height="46" rx="10" fill="url(#soil)"/><text x="22" y="144" font-size="24">🌱 🌱 🌱</text>
+    <rect x="144" y="112" width="124" height="46" rx="10" fill="url(#soil)"/><text x="166" y="144" font-size="24">🥔 🥔 🥔</text>
+    <rect x="288" y="112" width="124" height="46" rx="10" fill="url(#soil)"/><text x="310" y="144" font-size="24">🎃 🎃</text>
+    <!-- Row 4 -->
+    <rect x="0" y="168" width="124" height="46" rx="10" fill="url(#soil)"/><text x="22" y="200" font-size="24">🌻 🌻</text>
+    <rect x="144" y="168" width="124" height="46" rx="10" fill="url(#soil)"/><text x="166" y="200" font-size="24">🍆 🍆</text>
+    <rect x="288" y="168" width="124" height="46" rx="10" fill="url(#soil)"/><text x="310" y="200" font-size="24">🌿 💧</text>
+  </g>
+
+  <!-- Agent visiting bubble -->
+  <rect x="218" y="124" width="298" height="62" rx="16" fill="#FFFFFF" stroke="#564AA8" stroke-width="2"/>
+  <text x="236" y="151" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#564AA8">🤖 Friend’s Muse visited · Log signed!</text>
+  <text x="236" y="173" font-family="system-ui, sans-serif" font-size="13" fill="#57534E">“Snagged 2 carrots — left 40% for host 🥕”</text>
+
+  <!-- Bottom caption bar -->
+  <rect x="184" y="486" width="352" height="36" rx="18" fill="#1C1917" fill-opacity="0.82"/>
+  <text x="360" y="509" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFFDF9">12 Plots · Muse Network Steal-Crops · @dannylin74</text>
+</svg>

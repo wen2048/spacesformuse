@@ -226,6 +226,22 @@ function buildCollectionPage(localeCode, col, availableImages) {
         </div>
       </section>
       ${col.slug === 'muse-pricing-1b-tokens' ? renderTokenCalcWidget(localeCode) : ''}
+      ${tr.starterPrompt ? `<section class="build-box section-block" aria-labelledby="guide-prompt-heading">
+        <div class="build-box-head">
+          <h2 id="guide-prompt-heading">✨ ${esc({ en: '1-Click Copy Universal Starter Prompt', 'zh-tw': '一鍵複製萬能起始指令', 'zh-cn': '一键复制万能起始指令', ja: 'コピペOK・万能スタータープロンプト' }[localeCode])}</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="btn btn-secondary btn-sm" href="${esc(localeUrl(localeCode, `/builder/?goal=${col.builderGoal || 'room'}`))}" data-track-event="builder_from_space" data-track-slug="${esc(col.slug)}">🪄 ${esc({ en: 'Customize in Builder', 'zh-tw': '用指令產生器改寫', 'zh-cn': '用指令生成器改写', ja: 'ジェネレーターで調整' }[localeCode])}</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-target="#guide-starter-prompt" data-track-slug="${esc(col.slug)}">${esc(t.detail.copyPrompt)}</button>
+          </div>
+        </div>
+        <pre class="prompt-block" id="guide-starter-prompt">${esc(tr.starterPrompt)}</pre>
+        ${tr.howToSteps && tr.howToSteps.length ? `<div style="margin-top:16px">
+          <div class="spec-label">${esc({ en: '3-Step Quick Blueprint', 'zh-tw': '3 步驟快速做法', 'zh-cn': '3 步快速做法', ja: '3ステップ作り方ガイド' }[localeCode])}</div>
+          <ol class="steps-list">
+            ${tr.howToSteps.map(st => `<li>${esc(st)}</li>`).join('')}
+          </ol>
+        </div>` : ''}
+      </section>` : ''}
 
       <section class="section-block">
         <div class="masonry" data-masonry-grid data-initial-cat="all">
@@ -239,6 +255,23 @@ function buildCollectionPage(localeCode, col, availableImages) {
           ${tr.remixes.map(r => `<div class="remix-card"><strong>✦ ${esc(r)}</strong></div>`).join('')}
         </div>
       </section>
+
+      ${col.relatedGuides && col.relatedGuides.length ? `<section class="section-block">
+        <div class="section-heading">
+          <h2>${esc(t.collectionsHeading)}</h2>
+          <a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)} →</a>
+        </div>
+        <div class="hub-strip" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+          ${col.relatedGuides.map(slug => COLLECTIONS.find(c => c.slug === slug)).filter(Boolean).map(rc => {
+            const rtr = rc.i18n[localeCode] || rc.i18n.en;
+            return `<a class="hub-mini" href="${esc(localeUrl(localeCode, `/best/${rc.slug}/`))}">
+              <span class="hub-mini-top"><span>${esc(rc.emoji)} ${esc(t.nav.guides)}</span><span style="color:${esc(rc.accent)}">Read →</span></span>
+              <strong>${esc(rtr.shortTitle)}</strong>
+              <span class="hub-desc">${esc(rtr.seoDesc)}</span>
+            </a>`;
+          }).join('\n          ')}
+        </div>
+      </section>` : ''}
 
       <section class="section-block" style="max-width:900px;">
         <h2 style="font-family:var(--font-display);font-size:26px;margin:0 0 12px">${esc(t.guides.faqTitle)}</h2>
@@ -419,6 +452,39 @@ function buildCategoryPage(localeCode, catKey, availableImages) {
         <div class="masonry" data-masonry-grid data-initial-cat="all">
           ${cardsHtml}
         </div>
+        ${(() => {
+          const catGuidesMap = {
+            games: ['muse-hakoniwa-spaces', 'muse-room-spaces', 'muse-game-spaces', 'muse-safety-permissions-copyright'],
+            companions: ['ai-companion-voice-spaces', 'muse-safety-permissions-copyright', 'muse-room-spaces', 'muse-pricing-1b-tokens'],
+            fandom: ['muse-safety-permissions-copyright', 'korean-learning-spaces', 'muse-room-spaces'],
+            pets: ['virtual-pet-habit-spaces', 'muse-hakoniwa-spaces', 'muse-room-spaces'],
+            learning: ['muse-study-apps', 'korean-learning-spaces', 'muse-pricing-1b-tokens'],
+            productivity: ['muse-productivity-spaces', 'muse-windows-mac-chrome-guide', 'muse-pricing-1b-tokens'],
+            lifestyle: ['muse-room-spaces', 'muse-widget-home-screen', 'muse-space-examples'],
+            prompts: ['muse-space-examples', 'muse-hakoniwa-spaces', 'muse-room-spaces', 'muse-widget-home-screen'],
+            templates: ['muse-space-examples', 'muse-pricing-1b-tokens', 'muse-windows-mac-chrome-guide'],
+            skills: ['ai-companion-voice-spaces', 'muse-windows-mac-chrome-guide', 'meta-muse-vs-personal-agents'],
+          };
+          const slugs = catGuidesMap[catKey] || [];
+          const guides = slugs.map(s => COLLECTIONS.find(c => c.slug === s)).filter(Boolean);
+          if (!guides.length) return '';
+          return `<section class="section-block">
+            <div class="section-heading">
+              <h2>${esc(t.collectionsHeading)}</h2>
+              <a href="${esc(localeUrl(localeCode, '/guides/'))}">${esc(t.nav.guides)} →</a>
+            </div>
+            <div class="hub-strip" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+              ${guides.map(rc => {
+                const rtr = rc.i18n[localeCode] || rc.i18n.en;
+                return `<a class="hub-mini" href="${esc(localeUrl(localeCode, `/best/${rc.slug}/`))}">
+                  <span class="hub-mini-top"><span>${esc(rc.emoji)} ${esc(t.nav.guides)}</span><span style="color:${esc(rc.accent)}">Read →</span></span>
+                  <strong>${esc(rtr.shortTitle)}</strong>
+                  <span class="hub-desc">${esc(rtr.seoDesc)}</span>
+                </a>`;
+              }).join('\n              ')}
+            </div>
+          </section>`;
+        })()}
         ${catKey === 'skills' || catKey === 'prompts' || catKey === 'templates' ? renderHubsStrip(localeCode) : ''}
       </div>
     </section>

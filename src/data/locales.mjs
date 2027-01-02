@@ -7,7 +7,7 @@ export const SITE = {
   githubRepo: 'wen2048/spacesformuse',
   officialSpacesHelpUrl: 'https://www.meta.com/help/superintelligence/2074655449783957/',
   officialMetaAnnouncement: 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/',
-  updatedAt: '2027-01-01',
+  updatedAt: '2027-01-02',
 };
 
 export const LOCALE_ORDER = ['en', 'zh-tw', 'zh-cn', 'ja'];
@@ -225,7 +225,7 @@ export const LOCALES = {
     label: '繁體中文',
     shortLabel: '繁中',
     siteTitle: 'Spaces for Muse — Muse 空間設計、房間、小遊戲、指令教學與推薦玩法',
-    siteDesc: '精選 78+ 款社群真實 Muse 空間設計與可複製指令教學！涵蓋 Muse 房間佈置、小遊戲、AI 語音陪伴、虛擬寵物、效率看板、Skills 與免費指令產生器，一鍵複製馬上做。',
+    siteDesc: '精選 79+ 款社群真實 Muse 空間設計與可複製指令教學！涵蓋 Muse 房間佈置、小遊戲、AI 語音陪伴、虛擬寵物、效率看板、Skills 與免費指令產生器，一鍵複製馬上做。',
     heroBadge: '非官方社群精選網站 · 與 Meta 無關聯',
     heroTitle: '看看大家用 Muse 做出哪些<em>創意空間</em>',
     heroSub: '收錄 Threads、GitHub、note.com 與 Reddit 上的真實玩法 — 看到喜歡的作品，複製起始指令或打開 Skill，馬上做一個屬於自己的。',
